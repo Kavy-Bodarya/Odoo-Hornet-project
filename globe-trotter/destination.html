@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html class="h-full" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Destination Info — Hornet</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<script>
+  tailwind.config = {
+    theme: { extend: { colors: {
+      "primary":"#005e97","primary-container":"#0077be","on-primary":"#ffffff",
+      "secondary":"#a43c12","tertiary":"#006740","error":"#ba1a1a",
+      "surface":"#f8fafb","on-surface":"#191c1d","surface-container-lowest":"#ffffff",
+      "surface-container-low":"#f2f4f5","surface-container":"#eceeef","surface-container-high":"#e6e8e9",
+      "on-surface-variant":"#404751","outline":"#707882","outline-variant":"#c0c7d2"
+    }}}
+  }
+</script>
+<style>
+  body { font-family:'Inter',sans-serif; }
+</style>
+</head>
+<body class="bg-[#f8fafb] text-[#191c1d] h-full">
+
+<div id="toast-container" class="fixed top-5 right-5 z-[9999] flex flex-col gap-3 pointer-events-none w-80"></div>
+
+<!-- Mobile Overlay -->
+<div id="mobile-overlay" class="fixed inset-0 bg-black/40 z-40 hidden md:hidden"></div>
+
+<!-- Mobile Drawer -->
+<div id="mobile-drawer" class="fixed left-0 top-0 h-screen w-72 p-6 z-50 flex flex-col md:hidden transition-transform duration-300" style="background:#f2f4f5;box-shadow:4px 0 20px rgba(0,0,0,.15);transform:translateX(-100%)">
+  <div class="mb-8 flex items-center gap-3">
+    <div class="w-10 h-10 rounded-full bg-[#005e97] flex items-center justify-center text-white font-bold text-xl flex-shrink-0">H</div>
+    <div><h1 class="font-bold text-[#005e97] text-lg leading-tight">Hornet</h1><p class="text-xs text-[#404751]">Premium Explorer</p></div>
+  </div>
+  <ul class="flex-1 space-y-1">
+    <li><a href="dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-[#404751] hover:bg-[#e6e8e9]"><span class="material-symbols-outlined text-[22px]">dashboard</span>Dashboard</a></li>
+    <li><a href="trips.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-[#404751] hover:bg-[#e6e8e9]"><span class="material-symbols-outlined text-[22px]">flight_takeoff</span>My Trips</a></li>
+    <li><a href="create-trip.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-[#404751] hover:bg-[#e6e8e9]"><span class="material-symbols-outlined text-[22px]">add_circle</span>Plan New Trip</a></li>
+    <li><a href="profile.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-[#404751] hover:bg-[#e6e8e9]"><span class="material-symbols-outlined text-[22px]">person</span>Profile</a></li>
+    <li class="pt-4 mt-4 border-t border-[#c0c7d2]"><a href="#" id="logout-mobile-btn" class="flex items-center gap-3 px-3 py-2.5 text-[#404751] hover:bg-[#ffdad6] hover:text-[#93000a] rounded-xl text-sm font-medium"><span class="material-symbols-outlined text-[22px]">logout</span>Logout</a></li>
+  </ul>
+</div>
+
+<!-- Desktop Sidebar -->
+<nav class="hidden md:flex flex-col fixed left-0 top-0 h-screen w-72 p-6 z-40" style="background:#f2f4f5;box-shadow:2px 0 12px rgba(0,0,0,.06)">
+  <div class="mb-8 flex items-center gap-3">
+    <div class="w-10 h-10 rounded-full bg-[#005e97] flex items-center justify-center text-white font-bold text-xl flex-shrink-0">H</div>
+    <div><h1 class="font-bold text-[#005e97] text-lg leading-tight">Hornet</h1><p class="text-xs text-[#404751]">Premium Explorer</p></div>
+  </div>
+  <ul class="flex-1 space-y-1">
+    <li><a href="dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-[#404751] hover:bg-[#e6e8e9] font-medium"><span class="material-symbols-outlined text-[22px]">dashboard</span>Dashboard</a></li>
+    <li><a href="trips.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-[#404751] hover:bg-[#e6e8e9] font-medium"><span class="material-symbols-outlined text-[22px]">flight_takeoff</span>My Trips</a></li>
+    <li><a href="create-trip.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-[#404751] hover:bg-[#e6e8e9] font-medium"><span class="material-symbols-outlined text-[22px]">add_circle</span>Plan New Trip</a></li>
+    <li><a href="profile.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-[#404751] hover:bg-[#e6e8e9] font-medium"><span class="material-symbols-outlined text-[22px]">person</span>Profile</a></li>
+    <li class="pt-4 mt-4 border-t border-[#c0c7d2]"><a href="#" id="logout-sidebar-btn" class="flex items-center gap-3 px-3 py-2.5 text-[#404751] hover:bg-[#ffdad6] hover:text-[#93000a] rounded-xl text-sm font-medium transition-all"><span class="material-symbols-outlined text-[22px]">logout</span>Logout</a></li>
+  </ul>
+  <div class="mt-6 flex items-center gap-3 px-3 py-2.5 bg-white rounded-xl border border-[#eceeef]">
+    <div data-user-avatar class="w-8 h-8 rounded-full bg-[#005e97] text-white font-bold text-sm flex items-center justify-center flex-shrink-0">?</div>
+    <div class="overflow-hidden"><p data-user-name class="text-sm font-semibold text-[#191c1d] truncate">Loading...</p><p data-user-email class="text-xs text-[#707882] truncate"></p></div>
+  </div>
+</nav>
+
+<!-- Header -->
+<header class="fixed top-0 right-0 z-30 flex justify-between items-center px-4 md:px-8 h-16 bg-white border-b border-[#eceeef] shadow-sm left-0 md:left-72">
+  <button id="mobile-menu-toggle" class="md:hidden p-2 text-[#404751] hover:bg-[#eceeef] rounded-lg"><span class="material-symbols-outlined">menu</span></button>
+  <nav class="hidden md:flex items-center gap-2 text-sm">
+    <a href="dashboard.html" class="font-bold text-[#005e97] text-base hover:underline">Hornet</a>
+    <span class="material-symbols-outlined text-[#c0c7d2] text-[16px]">chevron_right</span>
+    <span id="breadcrumb-dest" class="font-semibold text-[#191c1d]">Destination Details</span>
+  </nav>
+  <span id="mobile-title" class="md:hidden font-bold text-[#005e97] text-lg">Destination</span>
+  <div class="flex items-center gap-2"><div data-user-avatar class="w-9 h-9 rounded-full bg-[#005e97] text-white font-bold text-sm flex items-center justify-center">?</div></div>
+</header>
+
+<!-- Main -->
+<main class="pt-16 pb-24 md:pl-72 min-h-screen">
+
+  <!-- Hero Image Section -->
+  <div class="relative h-64 md:h-96 overflow-hidden">
+    <img id="dest-hero-image" src="" alt="Destination" class="absolute inset-0 w-full h-full object-cover"/>
+    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+    <div class="absolute bottom-0 left-0 p-6 md:p-10 w-full">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+        <div>
+          <span id="dest-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold text-white bg-[#a43c12] mb-3 uppercase">—</span>
+          <h1 id="dest-title" class="text-3xl md:text-5xl font-bold text-white tracking-tight">—</h1>
+          <p id="dest-sub" class="text-white/80 text-sm md:text-base mt-2 flex items-center gap-2">
+            <span class="material-symbols-outlined text-[18px]">star</span> <span id="dest-rating" class="font-semibold">0.0</span> Rating &nbsp;·&nbsp; <span id="dest-cost" class="font-medium">$$$</span> Cost Level
+          </p>
+        </div>
+        <a id="plan-trip-cta" href="create-trip.html" class="flex items-center gap-2 px-6 py-3 bg-[#005e97] text-white text-sm font-semibold rounded-xl shadow-lg hover:bg-[#0077be] active:scale-95 transition-all self-start md:self-auto">
+          <span class="material-symbols-outlined">add_circle</span> Plan a Trip Here
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content Container -->
+  <div class="px-4 md:px-10 max-w-4xl mx-auto py-8">
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      
+      <!-- Left side: Description & Highlights -->
+      <div class="lg:col-span-2 space-y-6">
+        
+        <!-- About Section -->
+        <div class="bg-white rounded-2xl border border-[#eceeef] p-6 shadow-sm">
+          <h3 class="font-bold text-lg text-[#191c1d] mb-4">About this Destination</h3>
+          <p id="dest-description" class="text-[#404751] text-sm md:text-base leading-relaxed">—</p>
+        </div>
+
+        <!-- Highlights Section -->
+        <div class="bg-white rounded-2xl border border-[#eceeef] p-6 shadow-sm">
+          <h3 class="font-bold text-lg text-[#191c1d] mb-4">Key Highlights</h3>
+          <ul id="dest-highlights" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></ul>
+        </div>
+
+      </div>
+
+      <!-- Right side: Reviews -->
+      <div class="space-y-6">
+        
+        <div class="bg-white rounded-2xl border border-[#eceeef] p-6 shadow-sm">
+          <h3 class="font-bold text-lg text-[#191c1d] mb-4">Traveler Reviews</h3>
+          <div id="dest-reviews" class="space-y-4"></div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</main>
+
+<!-- Mobile Bottom Nav -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-[#eceeef] flex z-30 shadow-[0_-2px_10px_rgba(0,0,0,.06)]">
+  <a href="dashboard.html" class="flex-1 flex flex-col items-center py-2.5 text-[#707882]"><span class="material-symbols-outlined text-[24px]">dashboard</span><span class="text-[10px] font-medium mt-0.5">Home</span></a>
+  <a href="trips.html" class="flex-1 flex flex-col items-center py-2.5 text-[#707882]"><span class="material-symbols-outlined text-[24px]">flight_takeoff</span><span class="text-[10px] font-medium mt-0.5">Trips</span></a>
+  <a href="create-trip.html" class="flex-1 flex flex-col items-center py-2.5"><div class="w-10 h-10 -mt-5 bg-[#005e97] rounded-full flex items-center justify-center shadow-lg"><span class="material-symbols-outlined text-white text-[22px]">add</span></div><span class="text-[10px] font-medium mt-0.5 text-[#707882]">Plan</span></a>
+  <a href="profile.html" class="flex-1 flex flex-col items-center py-2.5 text-[#707882]"><span class="material-symbols-outlined text-[24px]">person</span><span class="text-[10px] font-medium mt-0.5">Profile</span></a>
+  <button id="mobile-menu-toggle" class="flex-1 flex flex-col items-center py-2.5 text-[#707882]"><span class="material-symbols-outlined text-[24px]">menu</span><span class="text-[10px] font-medium mt-0.5">More</span></button>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/destination.js"></script>
+</body>
+</html>

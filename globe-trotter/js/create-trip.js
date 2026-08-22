@@ -27,6 +27,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.querySelector('h2').textContent = 'Edit Trip ✈️';
     document.getElementById('submit-text').textContent = 'Update Trip';
     await loadTripData(editId);
+  } else {
+    // If dest parameter is present, prefill the first destination city
+    const destParam = urlParams.get('dest');
+    if (destParam) {
+      const idx = addDestination();
+      const input = document.querySelector(`input[name="dest_city_${idx}"]`);
+      if (input) input.value = destParam;
+    }
   }
 });
 
