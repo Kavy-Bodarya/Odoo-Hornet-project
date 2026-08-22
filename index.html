@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hornet — Plan Your Perfect Trip</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="logo">
+        <span class="logo-icon">🐝</span>
+        <span class="logo-text">Hornet</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#destinations">Destinations</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="globe-trotter/index.html" class="btn-ghost">Log In</a>
+        <a href="globe-trotter/index.html" class="btn-primary">Get Started</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="hero-blob blob-1"></div>
+      <div class="hero-blob blob-2"></div>
+      <div class="hero-blob blob-3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        ✈️ 2M+ trips planned worldwide
+      </div>
+      <h1 class="hero-title">
+        Your Dream Trip,<br/>
+        <span class="gradient-text">Planned in Minutes</span>
+      </h1>
+      <p class="hero-subtitle">
+        Hornet uses AI to craft personalised itineraries, discover hidden gems, 
+        and handle every detail — so you can focus on the adventure.
+      </p>
+      <div class="search-bar">
+        <div class="search-field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 17.5L22 22"/><circle cx="11" cy="11" r="8"/></svg>
+          <input type="text" placeholder="Where do you want to go?" />
+        </div>
+        <div class="search-divider"></div>
+        <div class="search-field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <input type="text" placeholder="Travel dates" />
+        </div>
+        <div class="search-divider"></div>
+        <div class="search-field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <input type="text" placeholder="Travellers" />
+        </div>
+        <button class="search-btn">Plan My Trip 🚀</button>
+      </div>
+      <div class="hero-tags">
+        <span class="tag">🏖️ Beaches</span>
+        <span class="tag">🏔️ Mountains</span>
+        <span class="tag">🏙️ City Breaks</span>
+        <span class="tag">🌴 Tropical</span>
+        <span class="tag">🗺️ Adventure</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card floating card-main">
+        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80" alt="Swiss Alps" />
+        <div class="card-overlay">
+          <div class="card-info">
+            <span class="card-location">📍 Swiss Alps</span>
+            <span class="card-rating">⭐ 4.9</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-card floating-slow card-secondary">
+        <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=400&q=80" alt="Santorini" />
+        <div class="card-overlay">
+          <div class="card-info">
+            <span class="card-location">📍 Santorini</span>
+            <span class="card-rating">⭐ 4.8</span>
+          </div>
+        </div>
+      </div>
+      <div class="stat-chip chip-1 floating">
+        <span class="chip-icon">🗓️</span>
+        <div>
+          <div class="chip-label">Itinerary Ready</div>
+          <div class="chip-value">In 30 seconds</div>
+        </div>
+      </div>
+      <div class="stat-chip chip-2 floating-slow">
+        <span class="chip-icon">💰</span>
+        <div>
+          <div class="chip-label">Avg. Savings</div>
+          <div class="chip-value">$340 per trip</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="trusted">
+    <p class="trusted-label">Trusted by travellers from</p>
+    <div class="trusted-logos">
+      <span class="trust-logo">🌍 National Geographic</span>
+      <span class="trust-logo">✈️ Lonely Planet</span>
+      <span class="trust-logo">🏨 TripAdvisor</span>
+      <span class="trust-logo">🗺️ Condé Nast</span>
+      <span class="trust-logo">🌐 Forbes Travel</span>
+    </div>
+  </section>
+
+  <section class="destinations" id="destinations">
+    <div class="section-header">
+      <span class="section-pill">🌍 Top Destinations</span>
+      <h2>Explore the World's<br/><span class="gradient-text">Best Places</span></h2>
+      <p>Handpicked destinations with personalised AI itineraries ready to go.</p>
+    </div>
+    <div class="dest-filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="beach">🏖️ Beach</button>
+      <button class="filter-btn" data-filter="mountain">🏔️ Mountain</button>
+      <button class="filter-btn" data-filter="city">🏙️ City</button>
+      <button class="filter-btn" data-filter="culture">🎭 Culture</button>
+    </div>
+    <div class="dest-grid">
+      <div class="dest-card" data-category="beach">
+        <div class="dest-img-wrap">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80" alt="Maldives" loading="lazy"/>
+          <div class="dest-badge">🔥 Trending</div>
+          <div class="dest-overlay"><button class="dest-btn">Plan This Trip</button></div>
+        </div>
+        <div class="dest-info">
+          <div class="dest-meta"><span class="dest-name">Maldives</span><span class="dest-price">From $899</span></div>
+          <div class="dest-sub"><span>🌊 Beach Paradise</span><span>⭐ 4.9 (2.1k)</span></div>
+          <div class="dest-tags-row"><span class="mini-tag">5–7 days</span><span class="mini-tag">Luxury</span><span class="mini-tag">Snorkelling</span></div>
+        </div>
+      </div>
+      <div class="dest-card" data-category="city">
+        <div class="dest-img-wrap">
+          <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=600&q=80" alt="Paris" loading="lazy"/>
+          <div class="dest-badge popular">❤️ Popular</div>
+          <div class="dest-overlay"><button class="dest-btn">Plan This Trip</button></div>
+        </div>
+        <div class="dest-info">
+          <div class="dest-meta"><span class="dest-name">Paris, France</span><span class="dest-price">From $649</span></div>
+          <div class="dest-sub"><span>🗼 City of Love</span><span>⭐ 4.8 (5.3k)</span></div>
+          <div class="dest-tags-row"><span class="mini-tag">3–5 days</span><span class="mini-tag">Culture</span><span class="mini-tag">Cuisine</span></div>
+        </div>
+      </div>
+      <div class="dest-card" data-category="mountain">
+        <div class="dest-img-wrap">
+          <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=600&q=80" alt="Patagonia" loading="lazy"/>
+          <div class="dest-overlay"><button class="dest-btn">Plan This Trip</button></div>
+        </div>
+        <div class="dest-info">
+          <div class="dest-meta"><span class="dest-name">Patagonia</span><span class="dest-price">From $1,299</span></div>
+          <div class="dest-sub"><span>🏔️ Epic Trails</span><span>⭐ 4.9 (1.8k)</span></div>
+          <div class="dest-tags-row"><span class="mini-tag">7–14 days</span><span class="mini-tag">Adventure</span><span class="mini-tag">Hiking</span></div>
+        </div>
+      </div>
+      <div class="dest-card" data-category="culture">
+        <div class="dest-img-wrap">
+          <img src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=600&q=80" alt="Kyoto" loading="lazy"/>
+          <div class="dest-badge">🌸 Seasonal</div>
+          <div class="dest-overlay"><button class="dest-btn">Plan This Trip</button></div>
+        </div>
+        <div class="dest-info">
+          <div class="dest-meta"><span class="dest-name">Kyoto, Japan</span><span class="dest-price">From $749</span></div>
+          <div class="dest-sub"><span>⛩️ Ancient Culture</span><span>⭐ 5.0 (3.2k)</span></div>
+          <div class="dest-tags-row"><span class="mini-tag">5–8 days</span><span class="mini-tag">Temples</span><span class="mini-tag">Food</span></div>
+        </div>
+      </div>
+      <div class="dest-card" data-category="beach">
+        <div class="dest-img-wrap">
+          <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=600&q=80" alt="Bali" loading="lazy"/>
+          <div class="dest-overlay"><button class="dest-btn">Plan This Trip</button></div>
+        </div>
+        <div class="dest-info">
+          <div class="dest-meta"><span class="dest-name">Bali, Indonesia</span><span class="dest-price">From $599</span></div>
+          <div class="dest-sub"><span>🌺 Island Bliss</span><span>⭐ 4.7 (4.1k)</span></div>
+          <div class="dest-tags-row"><span class="mini-tag">7–10 days</span><span class="mini-tag">Wellness</span><span class="mini-tag">Surf</span></div>
+        </div>
+      </div>
+      <div class="dest-card" data-category="city">
+        <div class="dest-img-wrap">
+          <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600&q=80" alt="Dubai" loading="lazy"/>
+          <div class="dest-badge new">✨ New</div>
+          <div class="dest-overlay"><button class="dest-btn">Plan This Trip</button></div>
+        </div>
+        <div class="dest-info">
+          <div class="dest-meta"><span class="dest-name">Dubai, UAE</span><span class="dest-price">From $799</span></div>
+          <div class="dest-sub"><span>🏙️ Future City</span><span>⭐ 4.8 (2.9k)</span></div>
+          <div class="dest-tags-row"><span class="mini-tag">4–6 days</span><span class="mini-tag">Luxury</span><span class="mini-tag">Shopping</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="section-cta"><a href="globe-trotter/index.html" class="btn-primary large">View All Destinations →</a></div>
+  </section>
+
+  <section class="features" id="features">
+    <div class="features-bg"><div class="feat-blob"></div></div>
+    <div class="section-header light">
+      <span class="section-pill light">⚡ Why Hornet</span>
+      <h2>Everything You Need<br/><span class="gradient-text-light">For Perfect Travel</span></h2>
+      <p>From AI itineraries to real-time booking — we've got every mile covered.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card" data-delay="0"><div class="feat-icon-wrap" style="--icon-color:#3b82f6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3M6.343 6.343l-.707-.707M10.121 10.879a3 3 0 1 0 3.758 3.758"/><path d="M12 17v4"/></svg></div><h3>AI-Powered Itineraries</h3><p>Our AI learns your preferences and builds day-by-day itineraries tailored perfectly to you.</p><a href="#" class="feat-link">Learn more →</a></div>
+      <div class="feat-card" data-delay="100"><div class="feat-icon-wrap" style="--icon-color:#8b5cf6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><h3>Smart Hotel Finder</h3><p>Compare thousands of hotels with real reviews, price alerts, and one-click booking.</p><a href="#" class="feat-link">Learn more →</a></div>
+      <div class="feat-card" data-delay="200"><div class="feat-icon-wrap" style="--icon-color:#06b6d4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><h3>Offline Maps &amp; Guides</h3><p>Download city guides, maps, and hidden gem spots for offline use — no roaming needed.</p><a href="#" class="feat-link">Learn more →</a></div>
+      <div class="feat-card" data-delay="300"><div class="feat-icon-wrap" style="--icon-color:#10b981"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h3>Travel Insurance</h3><p>Get instant travel insurance quotes and coverage for medical, cancellation, and baggage.</p><a href="#" class="feat-link">Learn more →</a></div>
+      <div class="feat-card" data-delay="400"><div class="feat-icon-wrap" style="--icon-color:#f59e0b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div><h3>Budget Tracker</h3><p>Set your budget, track expenses in real-time, and get smart suggestions to save more.</p><a href="#" class="feat-link">Learn more →</a></div>
+      <div class="feat-card" data-delay="500"><div class="feat-icon-wrap" style="--icon-color:#ec4899"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>Group Trip Planner</h3><p>Plan with friends in real-time — share itineraries, vote on activities, and split costs easily.</p><a href="#" class="feat-link">Learn more →</a></div>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="section-header">
+      <span class="section-pill">🚀 Process</span>
+      <h2>Plan a Trip in<br/><span class="gradient-text">3 Easy Steps</span></h2>
+    </div>
+    <div class="steps-wrap">
+      <div class="step-connector"></div>
+      <div class="steps-grid">
+        <div class="step-card" data-step="01"><div class="step-num">01</div><div class="step-visual"><img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=400&q=80" alt="Tell us where" loading="lazy"/></div><h3>Tell Us Where &amp; When</h3><p>Enter your destination, dates, budget, and travel style. Our AI does the heavy lifting from here.</p></div>
+        <div class="step-card" data-step="02"><div class="step-num">02</div><div class="step-visual"><img src="https://images.unsplash.com/photo-1527176930608-09cb256ab504?w=400&q=80" alt="AI builds itinerary" loading="lazy"/></div><h3>AI Crafts Your Itinerary</h3><p>Get a detailed day-by-day plan with flights, hotels, activities, and restaurant picks — all in seconds.</p></div>
+        <div class="step-card" data-step="03"><div class="step-num">03</div><div class="step-visual"><img src="https://images.unsplash.com/photo-1503220317375-aaad61436b1b?w=400&q=80" alt="Enjoy your trip" loading="lazy"/></div><h3>Book &amp; Enjoy</h3><p>Book everything in one place, get real-time alerts, and travel with peace of mind. Bon voyage! 🌏</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-band">
+    <div class="stats-grid">
+      <div class="stat-item"><div class="stat-num" data-target="2000000">0</div><div class="stat-label">Trips Planned</div></div>
+      <div class="stat-divider"></div>
+      <div class="stat-item"><div class="stat-num" data-target="150">0</div><div class="stat-label">Countries Covered</div></div>
+      <div class="stat-divider"></div>
+      <div class="stat-item"><div class="stat-num" data-target="98">0</div><div class="stat-label">% Satisfaction Rate</div></div>
+      <div class="stat-divider"></div>
+      <div class="stat-item"><div class="stat-num" data-target="500">0</div><div class="stat-label">Hotel Partners</div></div>
+    </div>
+  </section>
+
+  <section class="testimonials" id="testimonials">
+    <div class="section-header">
+      <span class="section-pill">💬 Testimonials</span>
+      <h2>Loved by <span class="gradient-text">Travellers</span></h2>
+      <p>Don't just take our word for it — hear from our community.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card"><div class="testi-stars">⭐⭐⭐⭐⭐</div><p class="testi-text">"Hornet planned our honeymoon in Santorini and it was absolutely flawless. Every restaurant, every hotel was perfect. We saved over $400 compared to our travel agent!"</p><div class="testi-author"><img src="https://i.pravatar.cc/60?img=5" alt="Sarah M."/><div><div class="author-name">Sarah M.</div><div class="author-loc">📍 London, UK</div></div></div></div>
+      <div class="testi-card featured"><div class="testi-stars">⭐⭐⭐⭐⭐</div><p class="testi-text">"I travel solo every month for work and Hornet has become essential. The offline maps alone are worth it, but the AI itinerary feature is next-level. Cannot recommend enough!"</p><div class="testi-author"><img src="https://i.pravatar.cc/60?img=12" alt="James K."/><div><div class="author-name">James K.</div><div class="author-loc">📍 New York, USA</div></div></div></div>
+      <div class="testi-card"><div class="testi-stars">⭐⭐⭐⭐⭐</div><p class="testi-text">"We used Hornet for our family trip to Japan with three kids. The suggested kid-friendly spots were amazing. Kyoto was a dream. We're already planning our next trip!"</p><div class="testi-author"><img src="https://i.pravatar.cc/60?img=9" alt="Priya S."/><div><div class="author-name">Priya S.</div><div class="author-loc">📍 Mumbai, India</div></div></div></div>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <div class="cta-bg"><div class="cta-blob"></div></div>
+    <div class="cta-content">
+      <span class="section-pill light">🎉 Limited Offer</span>
+      <h2>Start Planning for Free</h2>
+      <p>Join over 2 million travellers using Hornet to plan smarter, travel better. No credit card required.</p>
+      <div class="cta-actions">
+        <a href="globe-trotter/index.html" class="btn-white">Get Started Free →</a>
+        <a href="globe-trotter/index.html" class="btn-ghost-light">Watch Demo ▶</a>
+      </div>
+      <div class="cta-note">✓ Free forever plan  ✓ No setup fee  ✓ Cancel anytime</div>
+    </div>
+    <div class="cta-img">
+      <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=600&q=80" alt="Travel the world"/>
+    </div>
+  </section>
+
+  <section class="newsletter">
+    <div class="newsletter-inner">
+      <div class="nl-icon">🐝</div>
+      <h3>Get Weekly Travel Inspiration</h3>
+      <p>Deals, hidden gems, and AI-powered trip ideas — straight to your inbox.</p>
+      <form class="nl-form" id="nlForm">
+        <input type="email" placeholder="Enter your email address" required/>
+        <button type="submit">Subscribe →</button>
+      </form>
+      <div class="nl-success" id="nlSuccess">🎉 You're in! Check your inbox.</div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#" class="logo"><span class="logo-icon">🐝</span><span class="logo-text">Hornet</span></a>
+        <p>Plan smarter. Travel better.<br/>Your adventure starts here.</p>
+        <div class="social-links">
+          <a href="#" class="social-btn" aria-label="Twitter">𝕏</a>
+          <a href="#" class="social-btn" aria-label="Instagram">📸</a>
+          <a href="#" class="social-btn" aria-label="Facebook">📘</a>
+          <a href="#" class="social-btn" aria-label="YouTube">▶</a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Product</h4><ul><li><a href="#">Features</a></li><li><a href="#">Destinations</a></li><li><a href="#">Pricing</a></li><li><a href="#">AI Planner</a></li><li><a href="#">Mobile App</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="#">About Us</a></li><li><a href="#">Blog</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li><li><a href="#">Partners</a></li></ul></div>
+      <div class="footer-col"><h4>Support</h4><ul><li><a href="#">Help Centre</a></li><li><a href="#">Contact Us</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li><li><a href="#">Cookie Policy</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Hornet Technologies. All rights reserved.</p>
+      <p>Made with ❤️ for explorers everywhere.</p>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑</button>
+  <script src="script.js"></script>
+</body>
+</html>
