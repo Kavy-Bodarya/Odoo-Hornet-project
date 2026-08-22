@@ -121,7 +121,7 @@
   <div class="px-4 md:px-10 max-w-[1280px] mx-auto py-6">
 
     <!-- Summary Stats -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-6">
       <div class="bg-white rounded-xl p-4 border border-[#eceeef] text-center shadow-sm">
         <span class="material-symbols-outlined text-[28px] text-[#005e97]">calendar_month</span>
         <p id="stat-dates" class="text-sm font-semibold text-[#191c1d] mt-1">—</p>
@@ -141,6 +141,11 @@
         <span class="material-symbols-outlined text-[28px] text-[#6750a4]">payments</span>
         <p id="stat-cost" class="text-2xl font-bold text-[#191c1d] mt-1">—</p>
         <p class="text-xs text-[#707882]">Total Spend</p>
+      </div>
+      <div class="bg-white rounded-xl p-4 border border-[#eceeef] text-center shadow-sm col-span-2 md:col-span-1">
+        <span class="material-symbols-outlined text-[28px] text-[#0077be]">groups</span>
+        <p id="stat-travelers" class="text-2xl font-bold text-[#191c1d] mt-1">—</p>
+        <p class="text-xs text-[#707882]">Travelers</p>
       </div>
     </div>
 
@@ -255,6 +260,7 @@ async function loadTrip(tripId, userId) {
   document.getElementById('stat-cities').textContent = destinations?.length || 0;
   document.getElementById('stat-hotels').textContent = hotels?.length || 0;
   document.getElementById('stat-cost').textContent   = totalCost > 0 ? `$${totalCost.toLocaleString()}` : '$0';
+  document.getElementById('stat-travelers').textContent = trip.num_travelers || 1;
 
   // Overview tab
   document.getElementById('ov-name').textContent    = trip.trip_name || '—';

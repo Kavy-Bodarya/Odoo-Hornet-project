@@ -52,6 +52,7 @@ async function loadTripData(id) {
     document.getElementById('description').value = trip.description || '';
     document.getElementById('start_date').value = trip.start_date || '';
     document.getElementById('end_date').value = trip.end_date || '';
+    document.getElementById('num_travelers').value = trip.num_travelers || 1;
 
     // Load Destinations
     const { data: dests } = await supabaseClient.from('trip_destinations').select('*').eq('trip_id', id).order('display_order');
@@ -282,6 +283,10 @@ function validate(data) {
   setError('end_date', 'err-end_date', !endOk);
   if (!endOk) ok = false;
 
+  const travelersOk = !isNaN(data.num_travelers) && data.num_travelers >= 1;
+  setError('num_travelers', 'err-num_travelers', !travelersOk);
+  if (!travelersOk) ok = false;
+
   Array.from(document.getElementById('destinations-list').children).forEach(item => {
     const cityInput = item.querySelector('input[name^="dest_city_"]');
     if (cityInput && cityInput.value.trim() === '') { cityInput.classList.add('has-error'); ok = false; }
@@ -316,6 +321,7 @@ async function handleSubmit(e) {
     description:     val('description'),
     start_date:      val('start_date'),
     end_date:        val('end_date'),
+    num_travelers:   parseInt(val('num_travelers') || 1, 10),
   };
 
   if (!validate(formData)) {

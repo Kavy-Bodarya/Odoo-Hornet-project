@@ -51,6 +51,7 @@ async function loadTripDetails() {
     document.getElementById('description').value = trip.description || '';
     document.getElementById('start_date').value = trip.start_date || '';
     document.getElementById('end_date').value = trip.end_date || '';
+    document.getElementById('num_travelers').value = trip.num_travelers || 1;
 
     // 2. Fetch and populate destinations
     const { data: destinations, error: destErr } = await supabaseClient
@@ -310,6 +311,10 @@ function validate(data) {
   setError('end_date', 'err-end_date', !endOk);
   if (!endOk) ok = false;
 
+  const travelersOk = !isNaN(data.num_travelers) && data.num_travelers >= 1;
+  setError('num_travelers', 'err-num_travelers', !travelersOk);
+  if (!travelersOk) ok = false;
+
   // Validate dynamic destinations
   const destItems = Array.from(document.getElementById('destinations-list').children);
   destItems.forEach(item => {
@@ -362,6 +367,7 @@ async function handleSubmit(e) {
     description:     val('description'),
     start_date:      val('start_date'),
     end_date:        val('end_date'),
+    num_travelers:   parseInt(val('num_travelers') || 1, 10),
   };
 
   // 1. Validate
@@ -389,6 +395,7 @@ async function handleSubmit(e) {
         traveler_name:   formData.traveler_name,
         traveler_email:  formData.traveler_email,
         traveler_mobile: formData.traveler_mobile || null,
+        num_travelers:   formData.num_travelers,
       })
       .eq('id', tripId);
 

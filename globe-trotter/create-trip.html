@@ -153,13 +153,13 @@
         <div class="section-icon" style="background:rgba(164,60,18,.1)"><span class="material-symbols-outlined text-[#a43c12] text-[20px]">luggage</span></div>
         <div><h3 class="font-semibold text-[#191c1d]">Trip Overview</h3><p class="text-xs text-[#404751]">Give your adventure a name and timeline.</p></div>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="md:col-span-2">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="md:col-span-3">
           <label class="form-label">Trip Name / Title <span style="color:#ba1a1a">*</span></label>
           <input type="text" id="trip_name" placeholder="e.g. Euro Summer 2026" class="input-field"/>
           <p class="field-err" id="err-trip_name">Trip name is required.</p>
         </div>
-        <div class="md:col-span-2">
+        <div class="md:col-span-3">
           <label class="form-label">Description</label>
           <textarea id="description" rows="3" placeholder="Any notes, highlights, or goals for this trip..." class="input-field"></textarea>
         </div>
@@ -172,6 +172,11 @@
           <label class="form-label">End Date <span style="color:#ba1a1a">*</span></label>
           <input type="date" id="end_date" class="input-field"/>
           <p class="field-err" id="err-end_date">End date must be on or after start date.</p>
+        </div>
+        <div>
+          <label class="form-label">Number of People <span style="color:#ba1a1a">*</span></label>
+          <input type="number" id="num_travelers" class="input-field" min="1" value="1"/>
+          <p class="field-err" id="err-num_travelers">Please enter a valid count (min 1).</p>
         </div>
       </div>
     </div>
