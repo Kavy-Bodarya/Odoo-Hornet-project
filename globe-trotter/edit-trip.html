@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Edit Trip - Globe Trotter</title>
+<title>Edit Trip — Hornet</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
@@ -65,29 +65,49 @@
 <!-- Toast Container -->
 <div id="toast-container" class="fixed top-5 right-5 z-[9999] flex flex-col gap-3 pointer-events-none w-80"></div>
 
-<!-- Sidebar -->
-<nav class="hidden md:flex flex-col fixed left-0 top-0 h-screen w-72 p-6 z-40" style="background:#f2f4f5;box-shadow:2px 0 12px rgba(0,0,0,.06)">
+<!-- Mobile Overlay -->
+<div id="mobile-overlay" class="fixed inset-0 bg-black/40 z-40 hidden md:hidden"></div>
+
+<!-- Mobile Drawer -->
+<div id="mobile-drawer" class="fixed left-0 top-0 h-screen w-72 p-6 z-50 flex flex-col md:hidden transition-transform duration-300" style="background:#f2f4f5;box-shadow:4px 0 20px rgba(0,0,0,.15);transform:translateX(-100%)">
   <div class="mb-8 flex items-center gap-3">
-    <div class="w-10 h-10 rounded-full bg-[#005e97] flex items-center justify-center text-white font-bold text-lg">G</div>
-    <div><h1 class="font-bold text-[#005e97] text-lg leading-tight">Globe Trotter</h1><p class="text-xs text-[#404751]">Premium Explorer</p></div>
+    <div class="w-10 h-10 rounded-full bg-[#005e97] flex items-center justify-center text-white font-bold text-xl flex-shrink-0">H</div>
+    <div><h1 class="font-bold text-[#005e97] text-lg leading-tight">Hornet</h1><p class="text-xs text-[#404751]">Premium Explorer</p></div>
   </div>
   <ul class="flex-1 space-y-1">
-    <li><a href="dashboard.html" class="flex items-center gap-3 px-3 py-2.5 text-[#404751] hover:bg-[#e6e8e9] rounded-xl text-sm font-medium transition-all"><span class="material-symbols-outlined text-[22px]">dashboard</span>Dashboard</a></li>
-    <li><a href="create-trip.html" class="flex items-center gap-3 px-3 py-2.5 text-[#404751] hover:bg-[#e6e8e9] rounded-xl text-sm font-medium transition-all"><span class="material-symbols-outlined text-[22px]">add_circle</span>Plan New Trip</a></li>
+    <li><a href="dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-[#404751] hover:bg-[#e6e8e9]"><span class="material-symbols-outlined text-[22px]">dashboard</span>Dashboard</a></li>
+    <li><a href="trips.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-[#404751] hover:bg-[#e6e8e9]"><span class="material-symbols-outlined text-[22px]">flight_takeoff</span>My Trips</a></li>
+    <li><a href="create-trip.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-[#404751] hover:bg-[#e6e8e9]"><span class="material-symbols-outlined text-[22px]">add_circle</span>Plan New Trip</a></li>
+    <li><a href="profile.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-[#404751] hover:bg-[#e6e8e9]"><span class="material-symbols-outlined text-[22px]">person</span>Profile</a></li>
+    <li class="pt-4 mt-4 border-t border-[#c0c7d2]"><a href="#" id="logout-mobile-btn" class="flex items-center gap-3 px-3 py-2.5 text-[#404751] hover:bg-[#ffdad6] hover:text-[#93000a] rounded-xl text-sm font-medium"><span class="material-symbols-outlined text-[22px]">logout</span>Logout</a></li>
+  </ul>
+</div>
+
+<!-- Desktop Sidebar -->
+<nav class="hidden md:flex flex-col fixed left-0 top-0 h-screen w-72 p-6 z-40" style="background:#f2f4f5;box-shadow:2px 0 12px rgba(0,0,0,.06)">
+  <div class="mb-8 flex items-center gap-3">
+    <div class="w-10 h-10 rounded-full bg-[#005e97] flex items-center justify-center text-white font-bold text-xl flex-shrink-0">H</div>
+    <div><h1 class="font-bold text-[#005e97] text-lg leading-tight">Hornet</h1><p class="text-xs text-[#404751]">Premium Explorer</p></div>
+  </div>
+  <ul class="flex-1 space-y-1">
+    <li><a href="dashboard.html" data-nav="dashboard" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all text-[#404751] hover:bg-[#e6e8e9] font-medium"><span class="material-symbols-outlined text-[22px]">dashboard</span>Dashboard</a></li>
+    <li><a href="trips.html" data-nav="trips" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all text-[#404751] hover:bg-[#e6e8e9] font-medium"><span class="material-symbols-outlined text-[22px]">flight_takeoff</span>My Trips</a></li>
+    <li><a href="create-trip.html" data-nav="create" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all text-[#404751] hover:bg-[#e6e8e9] font-medium"><span class="material-symbols-outlined text-[22px]">add_circle</span>Plan New Trip</a></li>
+    <li><a href="profile.html" data-nav="profile" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all text-[#404751] hover:bg-[#e6e8e9] font-medium"><span class="material-symbols-outlined text-[22px]">person</span>Profile</a></li>
     <li class="pt-4 mt-4 border-t border-[#c0c7d2]"><a href="#" id="logout-sidebar-btn" class="flex items-center gap-3 px-3 py-2.5 text-[#404751] hover:bg-[#ffdad6] hover:text-[#93000a] rounded-xl text-sm font-medium transition-all"><span class="material-symbols-outlined text-[22px]">logout</span>Logout</a></li>
   </ul>
 </nav>
 
 <!-- Header -->
-<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-4 md:px-8 h-16 bg-white border-b border-[#eceeef] shadow-sm md:left-72 md:w-[calc(100%-18rem)]">
-  <div class="md:hidden font-bold text-[#005e97] text-lg">Globe Trotter</div>
+<header class="fixed top-0 right-0 z-30 flex justify-between items-center px-4 md:px-8 h-16 bg-white border-b border-[#eceeef] shadow-sm left-0 md:left-72">
+  <button id="mobile-menu-toggle" class="md:hidden p-2 text-[#404751] hover:bg-[#eceeef] rounded-lg"><span class="material-symbols-outlined">menu</span></button>
   <nav class="hidden md:flex items-center gap-2 text-sm">
-    <a href="dashboard.html" class="text-[#707882] hover:text-[#005e97] transition-colors">Dashboard</a>
-    <span class="material-symbols-outlined text-[#707882] text-[16px]">chevron_right</span>
+    <a href="trips.html" class="font-bold text-[#005e97] text-base hover:underline">My Trips</a>
+    <span class="material-symbols-outlined text-[#c0c7d2] text-[16px]">chevron_right</span>
     <span class="font-semibold text-[#191c1d]">Edit Trip</span>
   </nav>
+  <span class="md:hidden font-bold text-[#005e97] text-lg">Edit Trip</span>
   <div class="flex items-center gap-3">
-    <button class="p-2 text-[#404751] hover:bg-[#eceeef] rounded-full transition-colors"><span class="material-symbols-outlined">notifications</span></button>
     <div id="user-avatar" class="w-9 h-9 rounded-full bg-[#005e97] text-white font-bold text-sm flex items-center justify-center">?</div>
   </div>
 </header>
@@ -219,7 +239,11 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase.js"></script>
+<script src="js/utils.js"></script>
 <script src="js/edit-trip.js"></script>
+</body>
+</html>
+
 <script>
   document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("logout-sidebar-btn")?.addEventListener("click", async (e) => {

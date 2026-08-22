@@ -1,6 +1,6 @@
 /**
  * edit-trip.js
- * Globe Trotter — Edit Trip Module
+ * Hornet — Edit Trip Module
  * Handles: fetching existing details, auth guard, dynamic additions/removals, validation, Supabase update
  */
 
@@ -11,21 +11,15 @@ let tripId = '';
 // ─── Auth Guard & Init ────────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', async () => {
   tripId = new URLSearchParams(window.location.search).get('id');
-  if (!tripId) {
-    window.location.href = 'dashboard.html';
-    return;
-  }
+  if (!tripId) { window.location.href = 'trips.html'; return; }
 
-  const { data: { session } } = await supabaseClient.auth.getSession();
-  if (!session) {
-    window.location.href = 'index.html';
-    return;
-  }
+  const session = await requireAuth();
+  if (!session) return;
 
-  // Show user initial in top-right avatar
-  const email = session.user.email || '';
-  const avatarEl = document.getElementById('user-avatar');
-  if (avatarEl && email) avatarEl.textContent = email.charAt(0).toUpperCase();
+  setUserAvatar(session);
+  setupLogout();
+  setupMobileNav();
+  setActiveNav('trips');
 
   // Wire up dynamic buttons
   document.getElementById('add-destination-btn').addEventListener('click', () => addDestination());
@@ -35,6 +29,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Load trip details from Supabase
   await loadTripDetails();
 });
+
 
 // ─── Fetch and Populate Existing Details ──────────────────────────────────────
 async function loadTripDetails() {

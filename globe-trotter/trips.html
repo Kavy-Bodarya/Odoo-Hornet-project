@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html class="h-full" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>My Trips — Hornet</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<script>
+  tailwind.config = {
+    theme: { extend: { colors: {
+      "primary":"#005e97","primary-container":"#0077be","on-primary":"#ffffff",
+      "secondary":"#a43c12","tertiary":"#006740","error":"#ba1a1a",
+      "surface":"#f8fafb","on-surface":"#191c1d","surface-container-lowest":"#ffffff",
+      "surface-container-low":"#f2f4f5","surface-container":"#eceeef","surface-container-high":"#e6e8e9",
+      "on-surface-variant":"#404751","outline":"#707882","outline-variant":"#c0c7d2"
+    }}}
+  }
+</script>
+<style>
+  body { font-family: 'Inter', sans-serif; }
+  @keyframes slideInRight { from{transform:translateX(110%);opacity:0} to{transform:translateX(0);opacity:1} }
+  @keyframes slideOutRight { from{opacity:1;transform:translateX(0)} to{opacity:0;transform:translateX(110%)} }
+  @keyframes shimmer { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
+  .skeleton { background: linear-gradient(90deg,#e6e8e9 25%,#f2f4f5 50%,#e6e8e9 75%); background-size:200% 100%; animation:shimmer 1.4s infinite; border-radius:0.5rem; }
+</style>
+</head>
+<body class="bg-[#f8fafb] text-[#191c1d] h-full">
+
+<div id="toast-container" class="fixed top-5 right-5 z-[9999] flex flex-col gap-3 pointer-events-none w-80"></div>
+
+<!-- Mobile Overlay -->
+<div id="mobile-overlay" class="fixed inset-0 bg-black/40 z-40 hidden md:hidden"></div>
+
+<!-- Mobile Drawer -->
+<div id="mobile-drawer" class="fixed left-0 top-0 h-screen w-72 p-6 z-50 flex flex-col md:hidden transition-transform duration-300" style="background:#f2f4f5;box-shadow:4px 0 20px rgba(0,0,0,.15);transform:translateX(-100%)">
+  <div class="mb-8 flex items-center gap-3">
+    <div class="w-10 h-10 rounded-full bg-[#005e97] flex items-center justify-center text-white font-bold text-xl flex-shrink-0">H</div>
+    <div><h1 class="font-bold text-[#005e97] text-lg leading-tight">Hornet</h1><p class="text-xs text-[#404751]">Premium Explorer</p></div>
+  </div>
+  <ul class="flex-1 space-y-1">
+    <li><a href="dashboard.html" data-nav="dashboard" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-[#404751] hover:bg-[#e6e8e9]"><span class="material-symbols-outlined text-[22px]">dashboard</span>Dashboard</a></li>
+    <li><a href="trips.html" data-nav="trips" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-[#404751] hover:bg-[#e6e8e9]"><span class="material-symbols-outlined text-[22px]">flight_takeoff</span>My Trips</a></li>
+    <li><a href="create-trip.html" data-nav="create" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-[#404751] hover:bg-[#e6e8e9]"><span class="material-symbols-outlined text-[22px]">add_circle</span>Plan New Trip</a></li>
+    <li><a href="profile.html" data-nav="profile" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-[#404751] hover:bg-[#e6e8e9]"><span class="material-symbols-outlined text-[22px]">person</span>Profile</a></li>
+    <li class="pt-4 mt-4 border-t border-[#c0c7d2]"><a href="#" id="logout-mobile-btn" class="flex items-center gap-3 px-3 py-2.5 text-[#404751] hover:bg-[#ffdad6] hover:text-[#93000a] rounded-xl text-sm font-medium transition-all"><span class="material-symbols-outlined text-[22px]">logout</span>Logout</a></li>
+  </ul>
+</div>
+
+<!-- Desktop Sidebar -->
+<nav class="hidden md:flex flex-col fixed left-0 top-0 h-screen w-72 p-6 z-40" style="background:#f2f4f5;box-shadow:2px 0 12px rgba(0,0,0,.06)">
+  <div class="mb-8 flex items-center gap-3">
+    <div class="w-10 h-10 rounded-full bg-[#005e97] flex items-center justify-center text-white font-bold text-xl flex-shrink-0">H</div>
+    <div><h1 class="font-bold text-[#005e97] text-lg leading-tight">Hornet</h1><p class="text-xs text-[#404751]">Premium Explorer</p></div>
+  </div>
+  <ul class="flex-1 space-y-1">
+    <li><a href="dashboard.html" data-nav="dashboard" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all text-[#404751] hover:bg-[#e6e8e9] font-medium"><span class="material-symbols-outlined text-[22px]">dashboard</span>Dashboard</a></li>
+    <li><a href="trips.html" data-nav="trips" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all text-[#404751] hover:bg-[#e6e8e9] font-medium"><span class="material-symbols-outlined text-[22px]">flight_takeoff</span>My Trips</a></li>
+    <li><a href="create-trip.html" data-nav="create" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all text-[#404751] hover:bg-[#e6e8e9] font-medium"><span class="material-symbols-outlined text-[22px]">add_circle</span>Plan New Trip</a></li>
+    <li><a href="profile.html" data-nav="profile" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all text-[#404751] hover:bg-[#e6e8e9] font-medium"><span class="material-symbols-outlined text-[22px]">person</span>Profile</a></li>
+    <li class="pt-4 mt-4 border-t border-[#c0c7d2]"><a href="#" id="logout-sidebar-btn" class="flex items-center gap-3 px-3 py-2.5 text-[#404751] hover:bg-[#ffdad6] hover:text-[#93000a] rounded-xl text-sm font-medium transition-all"><span class="material-symbols-outlined text-[22px]">logout</span>Logout</a></li>
+  </ul>
+  <div class="mt-6 flex items-center gap-3 px-3 py-2.5 bg-white rounded-xl border border-[#eceeef]">
+    <div data-user-avatar class="w-8 h-8 rounded-full bg-[#005e97] text-white font-bold text-sm flex items-center justify-center flex-shrink-0">?</div>
+    <div class="overflow-hidden"><p data-user-name class="text-sm font-semibold text-[#191c1d] truncate">Loading...</p><p data-user-email class="text-xs text-[#707882] truncate"></p></div>
+  </div>
+</nav>
+
+<!-- Header -->
+<header class="fixed top-0 right-0 z-30 flex justify-between items-center px-4 md:px-8 h-16 bg-white border-b border-[#eceeef] shadow-sm left-0 md:left-72 transition-all">
+  <button id="mobile-menu-toggle" class="md:hidden p-2 text-[#404751] hover:bg-[#eceeef] rounded-lg"><span class="material-symbols-outlined">menu</span></button>
+  <nav class="hidden md:flex items-center gap-2 text-sm">
+    <a href="dashboard.html" class="font-bold text-[#005e97] text-base hover:underline">Hornet</a>
+    <span class="material-symbols-outlined text-[#c0c7d2] text-[16px]">chevron_right</span>
+    <span class="font-semibold text-[#191c1d]">My Trips</span>
+  </nav>
+  <span class="md:hidden font-bold text-[#005e97] text-lg">My Trips</span>
+  <div class="flex items-center gap-2">
+    <div data-user-avatar class="w-9 h-9 rounded-full bg-[#005e97] text-white font-bold text-sm flex items-center justify-center">?</div>
+  </div>
+</header>
+
+<!-- Main -->
+<main class="pt-20 pb-24 md:pl-72 min-h-screen">
+<div class="px-4 md:px-10 max-w-[1280px] mx-auto">
+
+  <!-- Page Header -->
+  <div class="mt-4 mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+    <div>
+      <h2 class="text-2xl md:text-3xl font-bold text-[#191c1d]">My Trips ✈️</h2>
+      <p id="trips-count" class="text-sm text-[#707882] mt-1">Loading...</p>
+    </div>
+    <a href="create-trip.html" class="inline-flex items-center gap-2 px-5 py-2.5 bg-[#005e97] text-white text-sm font-semibold rounded-xl shadow hover:bg-[#0077be] active:scale-95 transition-all self-start md:self-auto">
+      <span class="material-symbols-outlined text-[20px]">add</span> Plan New Trip
+    </a>
+  </div>
+
+  <!-- Filter + Search -->
+  <div class="flex flex-col sm:flex-row gap-3 mb-6">
+    <!-- Search -->
+    <div class="relative flex-1">
+      <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#707882] text-[20px]">search</span>
+      <input id="search-input" type="text" placeholder="Search by trip name or destination..." class="w-full pl-10 pr-4 py-2.5 bg-white border border-[#c0c7d2] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#005e97]/30 focus:border-[#005e97] transition-all"/>
+    </div>
+    <!-- Filter Tabs -->
+    <div class="flex gap-1 bg-white border border-[#eceeef] rounded-xl p-1">
+      <button data-filter="all" class="filter-btn px-4 py-2 rounded-lg text-sm font-semibold bg-[#005e97] text-white transition-all">All</button>
+      <button data-filter="upcoming" class="filter-btn px-4 py-2 rounded-lg text-sm font-medium text-[#404751] hover:bg-[#f2f4f5] transition-all">Upcoming</button>
+      <button data-filter="completed" class="filter-btn px-4 py-2 rounded-lg text-sm font-medium text-[#404751] hover:bg-[#f2f4f5] transition-all">Completed</button>
+      <button data-filter="inprogress" class="filter-btn px-4 py-2 rounded-lg text-sm font-medium text-[#404751] hover:bg-[#f2f4f5] transition-all">In Progress</button>
+    </div>
+    <!-- Sort -->
+    <select id="sort-select" class="px-4 py-2.5 bg-white border border-[#c0c7d2] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#005e97]/30 focus:border-[#005e97] text-[#191c1d]">
+      <option value="newest">Newest First</option>
+      <option value="oldest">Oldest First</option>
+      <option value="name">By Name</option>
+      <option value="start_date">By Start Date</option>
+    </select>
+  </div>
+
+  <!-- Trips Grid -->
+  <div id="trips-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+
+  <!-- Delete Confirm Modal -->
+  <div id="delete-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl p-6 max-w-sm w-full shadow-2xl animate-[fadeDown_.2s_ease]">
+      <div class="w-12 h-12 bg-[#ffdad6] rounded-full flex items-center justify-center mb-4 mx-auto">
+        <span class="material-symbols-outlined text-[#ba1a1a] text-[28px]">delete_forever</span>
+      </div>
+      <h3 class="text-lg font-bold text-[#191c1d] text-center mb-2">Delete Trip?</h3>
+      <p class="text-sm text-[#707882] text-center mb-6">This will permanently delete <strong id="delete-trip-name"></strong> and all its destinations and hotel bookings. This cannot be undone.</p>
+      <div class="flex gap-3">
+        <button id="cancel-delete" class="flex-1 py-2.5 border border-[#c0c7d2] rounded-xl text-sm font-semibold text-[#404751] hover:bg-[#f2f4f5] transition-colors">Cancel</button>
+        <button id="confirm-delete" class="flex-1 py-2.5 bg-[#ba1a1a] text-white rounded-xl text-sm font-semibold hover:bg-[#93000a] transition-colors">Delete</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+</main>
+
+<!-- Mobile Bottom Nav -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-[#eceeef] flex z-30 shadow-[0_-2px_10px_rgba(0,0,0,.06)]">
+  <a href="dashboard.html" class="flex-1 flex flex-col items-center py-2.5 text-[#707882]"><span class="material-symbols-outlined text-[24px]">dashboard</span><span class="text-[10px] font-medium mt-0.5">Home</span></a>
+  <a href="trips.html" class="flex-1 flex flex-col items-center py-2.5 text-[#005e97]"><span class="material-symbols-outlined text-[24px]" style="font-variation-settings:'FILL' 1">flight_takeoff</span><span class="text-[10px] font-semibold mt-0.5">Trips</span></a>
+  <a href="create-trip.html" class="flex-1 flex flex-col items-center py-2.5"><div class="w-10 h-10 -mt-5 bg-[#005e97] rounded-full flex items-center justify-center shadow-lg"><span class="material-symbols-outlined text-white text-[22px]">add</span></div><span class="text-[10px] font-medium mt-0.5 text-[#707882]">Plan</span></a>
+  <a href="profile.html" class="flex-1 flex flex-col items-center py-2.5 text-[#707882]"><span class="material-symbols-outlined text-[24px]">person</span><span class="text-[10px] font-medium mt-0.5">Profile</span></a>
+  <button id="mobile-menu-toggle" class="flex-1 flex flex-col items-center py-2.5 text-[#707882]"><span class="material-symbols-outlined text-[24px]">menu</span><span class="text-[10px] font-medium mt-0.5">More</span></button>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/trips.js"></script>
+</body>
+</html>

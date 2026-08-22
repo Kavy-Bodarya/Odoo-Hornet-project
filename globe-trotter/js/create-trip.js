@@ -1,6 +1,6 @@
 /**
  * create-trip.js
- * Globe Trotter — Create/Edit Trip Module
+ * Hornet — Create Trip Module
  */
 
 let destCounter = 0;
@@ -10,15 +10,13 @@ const editId = urlParams.get('edit_id');
 
 // ─── Auth Guard & Init ────────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', async () => {
-  const { data: { session } } = await supabaseClient.auth.getSession();
-  if (!session) {
-    window.location.href = 'index.html';
-    return;
-  }
+  const session = await requireAuth();
+  if (!session) return;
 
-  const email = session.user.email || '';
-  const avatarEl = document.getElementById('user-avatar');
-  if (avatarEl && email) avatarEl.textContent = email.charAt(0).toUpperCase();
+  setUserAvatar(session);
+  setupLogout();
+  setupMobileNav();
+  setActiveNav('create');
 
   document.getElementById('add-destination-btn').addEventListener('click', () => addDestination());
   document.getElementById('add-hotel-btn').addEventListener('click', () => addHotel());
@@ -31,6 +29,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     await loadTripData(editId);
   }
 });
+
 
 // ─── Load Existing Trip Data ──────────────────────────────────────────────────
 async function loadTripData(id) {
