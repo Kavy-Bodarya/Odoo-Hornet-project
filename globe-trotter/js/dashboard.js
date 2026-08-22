@@ -64,9 +64,13 @@ document.addEventListener('DOMContentLoaded', async () => {
                             <div class="flex justify-between items-center border-t border-surface-container-low pt-4 mt-2">
                                 <span class="font-body-sm text-body-sm text-on-surface-variant font-medium">${trip.traveler_name ? escapeHTML(trip.traveler_name) : '1 Traveler'}</span>
                                 <div class="flex gap-2">
-                                    <button class="p-2 text-outline hover:text-primary transition-colors bg-surface-container-low rounded-lg"><span class="material-symbols-outlined text-[20px]">edit</span></button>
-                                    <button class="p-2 text-outline hover:text-primary transition-colors bg-surface-container-low rounded-lg"><span class="material-symbols-outlined text-[20px]">visibility</span></button>
-                                </div>
+    <a href="create-trip.html?edit_id=${trip.id}" class="p-2 text-outline hover:text-primary transition-colors bg-surface-container-low rounded-lg" title="Edit Trip">
+        <span class="material-symbols-outlined text-[20px]">edit</span>
+    </a>
+    <a href="view-trip.html?id=${trip.id}" class="p-2 text-outline hover:text-primary transition-colors bg-surface-container-low rounded-lg" title="View Details">
+        <span class="material-symbols-outlined text-[20px]">visibility</span>
+    </a>
+</div>
                             </div>
                         </div>
                     </div>

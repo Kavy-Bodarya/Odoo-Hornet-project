@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html class="h-full" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>View Trip - Globe Trotter</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  body { font-family: "Inter", sans-serif; background: #f8fafb; color: #191c1d; }
+  .section-card { background:#fff; border:1.5px solid #eceeef; border-radius:1rem; padding:1.5rem; margin-bottom:1.5rem; box-shadow:0 2px 12px rgba(0,0,0,.04); }
+  .section-icon { width:2.25rem; height:2.25rem; border-radius:9999px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .data-label { font-size:0.8125rem; font-weight:500; color:#707882; margin-bottom:0.25rem; }
+  .data-value { font-size:0.95rem; font-weight:500; color:#191c1d; }
+</style>
+</head>
+<body class="h-full">
+
+<!-- Sidebar -->
+<nav class="hidden md:flex flex-col fixed left-0 top-0 h-screen w-72 p-6 z-40" style="background:#f2f4f5;box-shadow:2px 0 12px rgba(0,0,0,.06)">
+  <div class="mb-8 flex items-center gap-3">
+    <div class="w-10 h-10 rounded-full bg-[#005e97] flex items-center justify-center text-white font-bold text-lg">G</div>
+    <div><h1 class="font-bold text-[#005e97] text-lg leading-tight">Globe Trotter</h1><p class="text-xs text-[#404751]">Premium Explorer</p></div>
+  </div>
+  <ul class="flex-1 space-y-1">
+    <li><a href="dashboard.html" class="flex items-center gap-3 px-3 py-2.5 text-[#404751] hover:bg-[#e6e8e9] rounded-xl text-sm font-medium transition-all"><span class="material-symbols-outlined text-[22px]">dashboard</span>Dashboard</a></li>
+    <li><a href="create-trip.html" class="flex items-center gap-3 px-3 py-2.5 text-[#404751] hover:bg-[#e6e8e9] rounded-xl text-sm font-medium transition-all"><span class="material-symbols-outlined text-[22px]" style="font-variation-settings:'FILL' 1">add_circle</span>Plan New Trip</a></li>
+    <li class="pt-4 mt-4 border-t border-[#c0c7d2]"><a href="#" id="logout-sidebar-btn" class="flex items-center gap-3 px-3 py-2.5 text-[#404751] hover:bg-[#ffdad6] hover:text-[#93000a] rounded-xl text-sm font-medium transition-all"><span class="material-symbols-outlined text-[22px]">logout</span>Logout</a></li>
+  </ul>
+</nav>
+
+<!-- Header -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-4 md:px-8 h-16 bg-white border-b border-[#eceeef] shadow-sm md:left-72 md:w-[calc(100%-18rem)]">
+  <div class="md:hidden font-bold text-[#005e97] text-lg">Globe Trotter</div>
+  <nav class="hidden md:flex items-center gap-2 text-sm">
+    <a href="dashboard.html" class="text-[#707882] hover:text-[#005e97] transition-colors">Dashboard</a>
+    <span class="material-symbols-outlined text-[#707882] text-[16px]">chevron_right</span>
+    <span class="font-semibold text-[#191c1d]">Trip Details</span>
+  </nav>
+  <div class="flex items-center gap-3">
+    <button class="p-2 text-[#404751] hover:bg-[#eceeef] rounded-full transition-colors"><span class="material-symbols-outlined">notifications</span></button>
+    <div id="user-avatar" class="w-9 h-9 rounded-full bg-[#005e97] text-white font-bold text-sm flex items-center justify-center">?</div>
+  </div>
+</header>
+
+<main class="pt-24 pb-24 md:pl-80 px-4 md:px-10 min-h-screen">
+<div class="max-w-3xl mx-auto">
+  <div class="mb-8 flex justify-between items-center">
+    <div>
+      <h2 id="view-trip-title" class="text-2xl md:text-3xl font-bold">Loading Trip...</h2>
+      <p id="view-trip-desc" class="text-[#404751] text-sm mt-1"></p>
+    </div>
+    <a href="dashboard.html" class="px-5 py-2.5 text-sm font-medium text-[#404751] border border-[#c0c7d2] rounded-lg hover:bg-[#eceeef] transition-all">&larr; Back</a>
+  </div>
+
+  <div class="section-card">
+    <div class="flex items-center gap-3 mb-5">
+      <div class="section-icon" style="background:rgba(0,94,151,.1)"><span class="material-symbols-outlined text-[#005e97]">person</span></div>
+      <h3 class="font-semibold">Traveler Details</h3>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div><p class="data-label">Name</p><p class="data-value" id="val-name">-</p></div>
+      <div><p class="data-label">Email</p><p class="data-value" id="val-email">-</p></div>
+      <div><p class="data-label">Phone</p><p class="data-value" id="val-phone">-</p></div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="flex items-center gap-3 mb-5">
+      <div class="section-icon" style="background:rgba(164,60,18,.1)"><span class="material-symbols-outlined text-[#a43c12]">luggage</span></div>
+      <h3 class="font-semibold">Dates</h3>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div><p class="data-label">Start Date</p><p class="data-value" id="val-start">-</p></div>
+      <div><p class="data-label">End Date</p><p class="data-value" id="val-end">-</p></div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="flex items-center gap-3 mb-5">
+      <div class="section-icon" style="background:rgba(0,103,64,.1)"><span class="material-symbols-outlined text-[#006740]">map</span></div>
+      <h3 class="font-semibold">Itinerary Destinations</h3>
+    </div>
+    <div id="view-destinations" class="space-y-4"></div>
+  </div>
+
+  <div class="section-card">
+    <div class="flex items-center gap-3 mb-5">
+      <div class="section-icon" style="background:rgba(0,94,151,.1)"><span class="material-symbols-outlined text-[#005e97]">hotel</span></div>
+      <h3 class="font-semibold">Hotel Stays</h3>
+    </div>
+    <div id="view-hotels" class="space-y-4"></div>
+  </div>
+</div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  const tripId = new URLSearchParams(window.location.search).get('id');
+  if (!tripId) { window.location.href = 'dashboard.html'; return; }
+
+  const { data: { session } } = await supabaseClient.auth.getSession();
+  if (session && session.user.email) {
+    document.getElementById('user-avatar').textContent = session.user.email.charAt(0).toUpperCase();
+  }
+
+  // Logout listener
+  document.getElementById("logout-sidebar-btn")?.addEventListener("click", async (e) => {
+      e.preventDefault();
+      await supabaseClient.auth.signOut();
+      window.location.href = "index.html";
+  });
+
+  try {
+    const { data: trip } = await supabaseClient.from('trips').select('*').eq('id', tripId).single();
+    document.getElementById('view-trip-title').textContent = trip.trip_name;
+    document.getElementById('view-trip-desc').textContent = trip.description || 'No description provided.';
+    document.getElementById('val-name').textContent = trip.traveler_name || '-';
+    document.getElementById('val-email').textContent = trip.traveler_email || '-';
+    document.getElementById('val-phone').textContent = trip.traveler_mobile || '-';
+    document.getElementById('val-start').textContent = trip.start_date || '-';
+    document.getElementById('val-end').textContent = trip.end_date || '-';
+
+    const { data: dests } = await supabaseClient.from('trip_destinations').select('*').eq('trip_id', tripId);
+    const destContainer = document.getElementById('view-destinations');
+    if (!dests || dests.length === 0) destContainer.innerHTML = '<p class="text-sm text-[#707882]">No destinations added.</p>';
+    else {
+      dests.forEach(d => {
+        destContainer.innerHTML += `
+          <div class="p-4 bg-[#f2f4f5] border border-[#c0c7d2] rounded-xl flex justify-between items-center">
+            <div>
+              <p class="font-semibold text-[#191c1d]">${d.city_name}, ${d.country || ''}</p>
+              <p class="text-xs text-[#707882] mt-1">${d.arrival_date || '?'} to ${d.departure_date || '?'}</p>
+            </div>
+            <span class="material-symbols-outlined text-[#006740]">place</span>
+          </div>`;
+      });
+    }
+
+    const { data: hotels } = await supabaseClient.from('hotel_bookings').select('*').eq('trip_id', tripId);
+    const hotelContainer = document.getElementById('view-hotels');
+    if (!hotels || hotels.length === 0) hotelContainer.innerHTML = '<p class="text-sm text-[#707882]">No hotels added.</p>';
+    else {
+      hotels.forEach(h => {
+        hotelContainer.innerHTML += `
+          <div class="p-4 bg-[#f2f4f5] border border-[#c0c7d2] rounded-xl flex justify-between items-center">
+            <div>
+              <p class="font-semibold text-[#191c1d]">${h.hotel_name} <span class="text-sm font-normal text-[#707882]">in ${h.city || 'Unknown'}</span></p>
+              <p class="text-xs text-[#707882] mt-1">Ref: ${h.booking_reference || 'N/A'} • Cost: $${h.cost || '0'}</p>
+              <p class="text-xs text-[#707882] mt-1">${h.check_in_date || '?'} to ${h.check_out_date || '?'}</p>
+            </div>
+            <span class="material-symbols-outlined text-[#005e97]">hotel</span>
+          </div>`;
+      });
+    }
+  } catch (err) {
+    document.getElementById('view-trip-title').textContent = "Error loading trip";
+  }
+});
+</script>
+</body>
+</html>

@@ -1,11 +1,12 @@
 /**
  * create-trip.js
- * Globe Trotter — Create Trip Module
- * Handles: auth guard, dynamic destinations/hotels, validation, Supabase submit
+ * Globe Trotter — Create/Edit Trip Module
  */
 
 let destCounter = 0;
 let hotelCounter = 0;
+const urlParams = new URLSearchParams(window.location.search);
+const editId = urlParams.get('edit_id');
 
 // ─── Auth Guard & Init ────────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', async () => {
@@ -15,16 +16,65 @@ document.addEventListener('DOMContentLoaded', async () => {
     return;
   }
 
-  // Show user initial in top-right avatar
   const email = session.user.email || '';
   const avatarEl = document.getElementById('user-avatar');
   if (avatarEl && email) avatarEl.textContent = email.charAt(0).toUpperCase();
 
-  // Wire up dynamic buttons
-  document.getElementById('add-destination-btn').addEventListener('click', addDestination);
-  document.getElementById('add-hotel-btn').addEventListener('click', addHotel);
+  document.getElementById('add-destination-btn').addEventListener('click', () => addDestination());
+  document.getElementById('add-hotel-btn').addEventListener('click', () => addHotel());
   document.getElementById('create-trip-form').addEventListener('submit', handleSubmit);
+
+  // If in Edit Mode, fetch and populate
+  if (editId) {
+    document.querySelector('h2').textContent = 'Edit Trip ✈️';
+    document.getElementById('submit-text').textContent = 'Update Trip';
+    await loadTripData(editId);
+  }
 });
+
+// ─── Load Existing Trip Data ──────────────────────────────────────────────────
+async function loadTripData(id) {
+  try {
+    const { data: trip, error: tripErr } = await supabaseClient.from('trips').select('*').eq('id', id).single();
+    if (tripErr) throw tripErr;
+
+    document.getElementById('traveler_name').value = trip.traveler_name || '';
+    document.getElementById('traveler_email').value = trip.traveler_email || '';
+    document.getElementById('traveler_mobile').value = trip.traveler_mobile || '';
+    document.getElementById('trip_name').value = trip.trip_name || '';
+    document.getElementById('description').value = trip.description || '';
+    document.getElementById('start_date').value = trip.start_date || '';
+    document.getElementById('end_date').value = trip.end_date || '';
+
+    // Load Destinations
+    const { data: dests } = await supabaseClient.from('trip_destinations').select('*').eq('trip_id', id).order('display_order');
+    if (dests) {
+      dests.forEach(d => {
+        const idx = addDestination();
+        document.querySelector(`input[name="dest_city_${idx}"]`).value = d.city_name || '';
+        document.querySelector(`input[name="dest_country_${idx}"]`).value = d.country || '';
+        document.querySelector(`input[name="dest_arrival_${idx}"]`).value = d.arrival_date || '';
+        document.querySelector(`input[name="dest_departure_${idx}"]`).value = d.departure_date || '';
+      });
+    }
+
+    // Load Hotels
+    const { data: hotels } = await supabaseClient.from('hotel_bookings').select('*').eq('trip_id', id);
+    if (hotels) {
+      hotels.forEach(h => {
+        const idx = addHotel();
+        document.querySelector(`input[name="hotel_name_${idx}"]`).value = h.hotel_name || '';
+        document.querySelector(`input[name="hotel_city_${idx}"]`).value = h.city || '';
+        document.querySelector(`input[name="hotel_checkin_${idx}"]`).value = h.check_in_date || '';
+        document.querySelector(`input[name="hotel_checkout_${idx}"]`).value = h.check_out_date || '';
+        document.querySelector(`input[name="hotel_ref_${idx}"]`).value = h.booking_reference || '';
+        document.querySelector(`input[name="hotel_cost_${idx}"]`).value = h.cost || '';
+      });
+    }
+  } catch (err) {
+    showToast('Failed to load trip details.', 'error');
+  }
+}
 
 // ─── Toast Notification ───────────────────────────────────────────────────────
 function showToast(message, type = 'success') {
@@ -50,15 +100,13 @@ function showToast(message, type = 'success') {
     <button type="button" onclick="this.parentElement.remove()" style="opacity:.5;cursor:pointer;background:none;border:none;color:inherit;font-size:18px;line-height:1;padding:0">&times;</button>
   `;
   container.appendChild(toast);
-
-  // Auto-remove after 4 seconds
   setTimeout(() => {
     toast.classList.replace('toast-enter', 'toast-exit');
     setTimeout(() => toast.remove(), 300);
   }, 4000);
 }
 
-// ─── Add / Remove Destination ─────────────────────────────────────────────────
+// ─── Dynamic Fields ───────────────────────────────────────────────────────────
 function addDestination() {
   const idx = destCounter++;
   const list = document.getElementById('destinations-list');
@@ -102,6 +150,7 @@ function addDestination() {
   `;
   list.appendChild(item);
   renumberList('destinations-list', '.dest-badge', '.dest-label', 'Destination');
+  return idx;
 }
 
 function removeDestination(id) {
@@ -117,7 +166,6 @@ function removeDestination(id) {
   }, 220);
 }
 
-// ─── Add / Remove Hotel ───────────────────────────────────────────────────────
 function addHotel() {
   const idx = hotelCounter++;
   const list = document.getElementById('hotels-list');
@@ -165,13 +213,14 @@ function addHotel() {
         <label class="form-label">Cost (USD)</label>
         <div style="position:relative">
           <span style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#707882;font-size:14px">$</span>
-          <input type="number" name="hotel_cost_${idx}" placeholder="0.00" step="0.01" min="0"
-            class="input-field" style="padding-left:1.75rem"/>
+          <input type="number" name="hotel_cost_${idx}" placeholder="0.00" step="0.01" min="0" class="input-field" style="padding-left:1.75rem"/>
         </div>
       </div>
     </div>
   `;
   list.appendChild(item);
+  renumberList('hotels-list', '.hotel-badge', '.hotel-label', 'Hotel');
+  return idx;
 }
 
 function removeHotel(id) {
@@ -187,7 +236,6 @@ function removeHotel(id) {
   }, 220);
 }
 
-// ─── Renumber Badges After Remove ─────────────────────────────────────────────
 function renumberList(listId, badgeSelector, labelSelector, prefix) {
   const items = document.getElementById(listId).children;
   Array.from(items).forEach((item, i) => {
@@ -198,23 +246,15 @@ function renumberList(listId, badgeSelector, labelSelector, prefix) {
   });
 }
 
-// ─── Helpers ──────────────────────────────────────────────────────────────────
-function val(id) {
-  const el = document.getElementById(id);
-  return el ? el.value.trim() : '';
-}
-
+// ─── Helpers & Validation ──────────────────────────────────────────────────────
+function val(id) { return document.getElementById(id)?.value.trim() || ''; }
 function setError(fieldId, errId, hasError) {
-  const field = document.getElementById(fieldId);
-  const err   = document.getElementById(errId);
-  if (field) field.classList.toggle('has-error', hasError);
-  if (err)   err.classList.toggle('show', hasError);
+  document.getElementById(fieldId)?.classList.toggle('has-error', hasError);
+  document.getElementById(errId)?.classList.toggle('show', hasError);
 }
 
-// ─── Form Validation ──────────────────────────────────────────────────────────
 function validate(data) {
   let ok = true;
-
   const nameOk = data.traveler_name.length > 0;
   setError('traveler_name', 'err-traveler_name', !nameOk);
   if (!nameOk) ok = false;
@@ -231,48 +271,30 @@ function validate(data) {
   setError('start_date', 'err-start_date', !startOk);
   if (!startOk) ok = false;
 
-  const endOk = data.end_date !== '' &&
-    (!data.start_date || new Date(data.end_date) >= new Date(data.start_date));
+  const endOk = data.end_date !== '' && (!data.start_date || new Date(data.end_date) >= new Date(data.start_date));
   setError('end_date', 'err-end_date', !endOk);
   if (!endOk) ok = false;
 
-  // Validate dynamic items are not empty if they are added
-  const destItems = Array.from(document.getElementById('destinations-list').children);
-  destItems.forEach(item => {
+  Array.from(document.getElementById('destinations-list').children).forEach(item => {
     const cityInput = item.querySelector('input[name^="dest_city_"]');
-    if (cityInput && cityInput.value.trim() === '') {
-      cityInput.classList.add('has-error');
-      ok = false;
-    } else if (cityInput) {
-      cityInput.classList.remove('has-error');
-    }
+    if (cityInput && cityInput.value.trim() === '') { cityInput.classList.add('has-error'); ok = false; }
+    else if (cityInput) cityInput.classList.remove('has-error');
   });
 
-  const hotelItems = Array.from(document.getElementById('hotels-list').children);
-  hotelItems.forEach(item => {
+  Array.from(document.getElementById('hotels-list').children).forEach(item => {
     const nameInput = item.querySelector('input[name^="hotel_name_"]');
-    if (nameInput && nameInput.value.trim() === '') {
-      nameInput.classList.add('has-error');
-      ok = false;
-    } else if (nameInput) {
-      nameInput.classList.remove('has-error');
-    }
+    if (nameInput && nameInput.value.trim() === '') { nameInput.classList.add('has-error'); ok = false; }
+    else if (nameInput) nameInput.classList.remove('has-error');
   });
 
   return ok;
 }
 
-// ─── Loading State ────────────────────────────────────────────────────────────
 function setLoading(isLoading) {
-  const btn     = document.getElementById('submit-btn');
-  const spinner = document.getElementById('submit-spinner');
-  const icon    = document.getElementById('submit-icon');
-  const text    = document.getElementById('submit-text');
-
-  btn.disabled = isLoading;
-  spinner.classList.toggle('hidden', !isLoading);
-  icon.classList.toggle('hidden', isLoading);
-  text.textContent = isLoading ? 'Saving Trip to Server...' : 'Save Trip';
+  document.getElementById('submit-btn').disabled = isLoading;
+  document.getElementById('submit-spinner').classList.toggle('hidden', !isLoading);
+  document.getElementById('submit-icon').classList.toggle('hidden', isLoading);
+  document.getElementById('submit-text').textContent = isLoading ? 'Saving...' : (editId ? 'Update Trip' : 'Save Trip');
 }
 
 // ─── Submit Handler ───────────────────────────────────────────────────────────
@@ -289,7 +311,6 @@ async function handleSubmit(e) {
     end_date:        val('end_date'),
   };
 
-  // 1. Validate
   if (!validate(formData)) {
     showToast('Please fill out all required fields correctly.', 'error');
     document.querySelector('.has-error')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -299,30 +320,31 @@ async function handleSubmit(e) {
   setLoading(true);
 
   try {
-    // 2. Confirm session
     const { data: { session } } = await supabaseClient.auth.getSession();
     if (!session) throw new Error('Session expired. Please log in again.');
 
-    // 3. Insert trip
-    const { data: trip, error: tripErr } = await supabaseClient
-      .from('trips')
-      .insert({
-        user_id:         session.user.id,
-        trip_name:       formData.trip_name,
-        description:     formData.description || null,
-        start_date:      formData.start_date,
-        end_date:        formData.end_date,
-        traveler_name:   formData.traveler_name,
-        traveler_email:  formData.traveler_email,
-        traveler_mobile: formData.traveler_mobile || null,
-      })
-      .select('id')
-      .single();
+    let tripId = editId;
 
-    if (tripErr) throw tripErr;
-    const tripId = trip.id;
+    if (editId) {
+      // UPDATE existing trip
+      const { error: tripErr } = await supabaseClient.from('trips').update(formData).eq('id', editId);
+      if (tripErr) throw tripErr;
 
-    // 4. Batch insert destinations
+      // Clear existing arrays to replace them
+      await supabaseClient.from('trip_destinations').delete().eq('trip_id', editId);
+      await supabaseClient.from('hotel_bookings').delete().eq('trip_id', editId);
+    } else {
+      // INSERT new trip
+      const { data: trip, error: tripErr } = await supabaseClient.from('trips').insert({
+        user_id: session.user.id,
+        ...formData
+      }).select('id').single();
+      
+      if (tripErr) throw tripErr;
+      tripId = trip.id;
+    }
+
+    // Insert Destinations
     const destItems = Array.from(document.getElementById('destinations-list').children);
     if (destItems.length > 0) {
       const destinations = destItems.map((item, i) => ({
@@ -334,13 +356,10 @@ async function handleSubmit(e) {
         display_order:  i,
       })).filter(d => d.city_name !== '');
 
-      if (destinations.length > 0) {
-        const { error: destErr } = await supabaseClient.from('trip_destinations').insert(destinations);
-        if (destErr) throw destErr;
-      }
+      if (destinations.length > 0) await supabaseClient.from('trip_destinations').insert(destinations);
     }
 
-    // 5. Batch insert hotel bookings
+    // Insert Hotels
     const hotelItems = Array.from(document.getElementById('hotels-list').children);
     if (hotelItems.length > 0) {
       const hotels = hotelItems.map(item => {
@@ -356,19 +375,14 @@ async function handleSubmit(e) {
         };
       }).filter(h => h.hotel_name !== '');
 
-      if (hotels.length > 0) {
-        const { error: hotelErr } = await supabaseClient.from('hotel_bookings').insert(hotels);
-        if (hotelErr) throw hotelErr;
-      }
+      if (hotels.length > 0) await supabaseClient.from('hotel_bookings').insert(hotels);
     }
 
-    // 6. Success
-    showToast('Trip saved successfully! Redirecting to dashboard...', 'success');
-    setTimeout(() => { window.location.href = 'dashboard.html'; }, 2000);
+    showToast(editId ? 'Trip updated successfully!' : 'Trip saved successfully!', 'success');
+    setTimeout(() => { window.location.href = 'dashboard.html'; }, 1500);
 
   } catch (err) {
-    console.error('[create-trip] Submit error:', err);
-    showToast(err.message || 'Something went wrong. Please try again.', 'error');
+    showToast(err.message || 'Something went wrong.', 'error');
     setLoading(false);
   }
 }
