@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 
 <html class="h-full" lang="en"><head>
 <meta charset="utf-8"/>
@@ -173,10 +173,10 @@
 <p class="font-body-sm text-body-sm text-on-surface-variant">Premium Explorer</p>
 </div>
 </div>
-<button class="w-full bg-primary text-on-primary py-3 rounded-lg font-title-lg text-title-lg mb-8 hover:bg-surface-tint transition-colors flex items-center justify-center gap-2 shadow-sm border-t border-white/20">
+<a href="create-trip.html" class="w-full bg-primary text-on-primary py-3 rounded-lg font-title-lg text-title-lg mb-8 hover:bg-surface-tint transition-colors flex items-center justify-center gap-2 shadow-sm border-t border-white/20">
 <span class="material-symbols-outlined" data-icon="add" style="font-variation-settings: 'FILL' 0;">add</span>
             + Plan New Trip
-        </button>
+        </a>
 <ul class="flex-1 space-y-2">
 <li>
 <a class="flex items-center gap-4 p-3 bg-primary-container dark:bg-primary-fixed-dim text-on-primary-container dark:text-on-primary-fixed font-bold rounded-xl scale-95 active:scale-90 transition-transform" href="#">
@@ -232,10 +232,10 @@
 <h2 class="font-display-lg text-display-lg text-on-surface mb-2">Welcome back, Traveler!</h2>
 <p class="font-body-md text-body-md text-outline">Your next great adventure awaits.</p>
 </div>
-<button class="bg-secondary text-on-secondary px-6 py-3 rounded-lg font-title-lg text-title-lg shadow-md hover:bg-secondary-container hover:text-on-secondary-container transition-all flex items-center gap-2">
+<a href="create-trip.html" class="bg-secondary text-on-secondary px-6 py-3 rounded-lg font-title-lg text-title-lg shadow-md hover:bg-secondary-container hover:text-on-secondary-container transition-all flex items-center gap-2">
 <span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
                     Plan New Trip
-                </button>
+                </a>
 </div>
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter mb-12">
 <!-- Content Area -->
@@ -246,7 +246,7 @@
 <h3 class="font-headline-md text-headline-md text-on-surface">Upcoming &amp; Recent Trips</h3>
 <a class="text-primary font-body-sm text-body-sm hover:underline flex items-center gap-1" href="#">View All <span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
 </div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div id="trips-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
 <!-- Trip Card 1 -->
 <div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.04)] border border-surface-container hover:shadow-md transition-shadow group relative">
 <div class="h-48 bg-surface-container-highest relative overflow-hidden">
@@ -418,4 +418,20 @@
 </section>
 </div>
 </main>
-<!-- Supabase JS Client via CDN --><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/supabase.js"></script><script>document.addEventListener("DOMContentLoaded", () => { const handleLogout = async (e) => { e.preventDefault(); if (window.supabase) { await supabase.auth.signOut(); window.location.href = "index.html"; } }; const sidebarBtn = document.getElementById("logout-sidebar-btn"); if (sidebarBtn) sidebarBtn.addEventListener("click", handleLogout); });</script></body></html>
+    <!-- Supabase JS Client via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const handleLogout = async (e) => {
+                e.preventDefault();
+                await supabaseClient.auth.signOut();
+                window.location.href = "index.html";
+            };
+            const sidebarBtn = document.getElementById("logout-sidebar-btn");
+            if (sidebarBtn) sidebarBtn.addEventListener("click", handleLogout);
+        });
+    </script>
+</body>
+</html>
