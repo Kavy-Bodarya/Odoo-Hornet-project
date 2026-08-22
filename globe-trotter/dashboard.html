@@ -243,6 +243,21 @@
     </div>
   </section>
 
+  <!-- Delete Confirm Modal -->
+  <div id="delete-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl p-6 max-w-sm w-full shadow-2xl">
+      <div class="w-12 h-12 bg-[#ffdad6] rounded-full flex items-center justify-center mb-4 mx-auto">
+        <span class="material-symbols-outlined text-[#ba1a1a] text-[28px]">delete_forever</span>
+      </div>
+      <h3 class="text-lg font-bold text-[#191c1d] text-center mb-2">Delete Trip?</h3>
+      <p class="text-sm text-[#707882] text-center mb-6">This will permanently delete <strong id="delete-trip-name"></strong> and all its destinations and hotel bookings. This cannot be undone.</p>
+      <div class="flex gap-3">
+        <button id="cancel-delete" class="flex-1 py-2.5 border border-[#c0c7d2] rounded-xl text-sm font-semibold text-[#404751] hover:bg-[#f2f4f5] transition-colors">Cancel</button>
+        <button id="confirm-delete" class="flex-1 py-2.5 bg-[#ba1a1a] text-white rounded-xl text-sm font-semibold hover:bg-[#93000a] transition-colors">Delete</button>
+      </div>
+    </div>
+  </div>
+
 </div>
 </main>
 

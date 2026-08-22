@@ -1,6 +1,6 @@
 /**
  * dashboard.js — Hornet Dashboard
- * Auth guard → load trips → stats → budget
+ * Auth guard → load trips → stats → budget → delete trip
  */
 
 const TRIP_IMAGES = [
@@ -12,11 +12,16 @@ const TRIP_IMAGES = [
   'https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=600&q=80',
 ];
 
+let pendingDeleteId = null;
+let pendingDeleteName = '';
+let currentUserId = null;
+
 document.addEventListener('DOMContentLoaded', async () => {
   // Auth guard
   const session = await requireAuth();
   if (!session) return;
 
+  currentUserId = session.user.id;
   setUserAvatar(session);
   setupLogout();
   setupMobileNav();
@@ -27,7 +32,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   const h2 = document.querySelector('main h2');
   if (h2) h2.textContent = `Welcome back, ${firstName}! 👋`;
 
-  await loadDashboard(session.user.id);
+  await loadDashboard(currentUserId);
+  setupDeleteModal();
 });
 
 async function loadDashboard(userId) {
@@ -56,7 +62,8 @@ async function loadDashboard(userId) {
       hotels += (t.hotel_bookings || []).length;
     });
 
-    document.getElementById('stat-total')?.      setAttribute('textContent', ''), setTextContent('stat-total',     trips?.length || 0);
+    document.getElementById('stat-total')?.setAttribute('textContent', '');
+    setTextContent('stat-total', trips?.length || 0);
     setTextContent('stat-upcoming',  upcoming);
     setTextContent('stat-completed', completed);
     setTextContent('stat-hotels',    hotels);
@@ -116,6 +123,9 @@ async function loadDashboard(userId) {
               <a href="itinerary.html?id=${trip.id}" class="flex items-center justify-center gap-1 py-2 px-3 bg-[#e6ffec] hover:bg-[#006740]/20 rounded-lg text-xs font-semibold text-[#006740] transition-colors" title="View Itinerary">
                 <span class="material-symbols-outlined text-[16px]">calendar_view_week</span>
               </a>
+              <button onclick="openDeleteModal('${trip.id}', '${escapeHTML(trip.trip_name).replace(/'/g, "\\'")}')" class="flex items-center justify-center gap-1 py-2 px-3 bg-[#ffdad6] hover:bg-[#ba1a1a]/20 rounded-lg text-xs font-semibold text-[#ba1a1a] transition-colors" title="Delete Trip">
+                <span class="material-symbols-outlined text-[16px]">delete</span>
+              </button>
             </div>
           </div>
         </div>`;
@@ -148,6 +158,40 @@ async function loadDashboard(userId) {
     const grid = document.getElementById('trips-grid');
     if (grid) grid.innerHTML = `<p class="text-[#ba1a1a] text-sm sm:col-span-2">Failed to load trips: ${escapeHTML(err.message)}</p>`;
   }
+}
+
+function openDeleteModal(id, name) {
+  pendingDeleteId = id;
+  pendingDeleteName = name;
+  document.getElementById('delete-trip-name').textContent = name;
+  document.getElementById('delete-modal').classList.remove('hidden');
+}
+
+function setupDeleteModal() {
+  document.getElementById('cancel-delete')?.addEventListener('click', () => {
+    document.getElementById('delete-modal').classList.add('hidden');
+    pendingDeleteId = null;
+  });
+
+  document.getElementById('confirm-delete')?.addEventListener('click', async () => {
+    if (!pendingDeleteId) return;
+    const btn = document.getElementById('confirm-delete');
+    btn.textContent = 'Deleting...';
+    btn.disabled = true;
+
+    const { error } = await supabaseClient.from('trips').delete().eq('id', pendingDeleteId);
+    if (error) {
+      showToast('Failed to delete trip: ' + error.message, 'error');
+    } else {
+      showToast(`"${pendingDeleteName}" deleted successfully.`, 'success');
+      await loadDashboard(currentUserId);
+    }
+
+    document.getElementById('delete-modal').classList.add('hidden');
+    pendingDeleteId = null;
+    btn.textContent = 'Delete';
+    btn.disabled = false;
+  });
 }
 
 function setTextContent(id, value) {
