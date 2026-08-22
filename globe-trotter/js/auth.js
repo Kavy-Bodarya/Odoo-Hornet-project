@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const errorMsg = document.getElementById('auth-error');
 
     // Redirect to dashboard if session exists
-    supabase.auth.getSession().then(({ data: { session } }) => {
+    supabaseClient.auth.getSession().then(({ data: { session } }) => {
         if (session) window.location.href = 'dashboard.html';
     });
 
@@ -21,9 +21,9 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             let result;
             if (action === 'login') {
-                result = await supabase.auth.signInWithPassword({ email, password });
+                result = await supabaseClient.auth.signInWithPassword({ email, password });
             } else {
-                result = await supabase.auth.signUp({ email, password });
+                result = await supabaseClient.auth.signUp({ email, password });
             }
 
             if (result.error) throw result.error;

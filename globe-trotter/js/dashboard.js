@@ -2,7 +2,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const tripsGrid = document.getElementById('trips-grid');
     
     // Auth Check
-    const { data: { session } } = await supabase.auth.getSession();
+    const { data: { session } } = await supabaseClient.auth.getSession();
     if (!session) {
         window.location.href = 'index.html';
         return;
@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Fetch Trips
     const loadTrips = async () => {
         try {
-            const { data: trips, error } = await supabase
+            const { data: trips, error } = await supabaseClient
                 .from('trips')
                 .select('*')
                 .order('start_date', { ascending: true });
@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // Listeners
     document.getElementById('logout-btn').addEventListener('click', async () => {
-        await supabase.auth.signOut();
+        await supabaseClient.auth.signOut();
         window.location.href = 'index.html';
     });
 
