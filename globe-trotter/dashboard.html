@@ -1,32 +1,421 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - Globe Trotter</title>
-    <link rel="stylesheet" href="css/styles.css">
-    <!-- Supabase JS Client via CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+﻿<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Globe Trotter Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary": "#006740",
+                      "inverse-primary": "#9acbff",
+                      "on-tertiary-fixed": "#002111",
+                      "error-container": "#ffdad6",
+                      "secondary-fixed-dim": "#ffb59c",
+                      "outline-variant": "#c0c7d2",
+                      "secondary-container": "#fe7e4f",
+                      "on-secondary-fixed-variant": "#822800",
+                      "on-surface-variant": "#404751",
+                      "on-tertiary": "#ffffff",
+                      "secondary-fixed": "#ffdbcf",
+                      "on-secondary-fixed": "#380c00",
+                      "surface-container-highest": "#e1e3e4",
+                      "on-primary": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "tertiary-fixed-dim": "#59de9b",
+                      "inverse-on-surface": "#eff1f2",
+                      "surface-variant": "#e1e3e4",
+                      "surface-container-low": "#f2f4f5",
+                      "on-error-container": "#93000a",
+                      "surface-container": "#eceeef",
+                      "surface-bright": "#f8fafb",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary-container": "#e6ffec",
+                      "on-surface": "#191c1d",
+                      "on-primary-fixed": "#001d34",
+                      "on-primary-fixed-variant": "#004a79",
+                      "on-tertiary-fixed-variant": "#005232",
+                      "surface-container-high": "#e6e8e9",
+                      "on-background": "#191c1d",
+                      "background": "#f8fafb",
+                      "primary-container": "#0077be",
+                      "inverse-surface": "#2d3132",
+                      "on-primary-container": "#f7f9ff",
+                      "surface": "#f8fafb",
+                      "on-secondary-container": "#6b1f00",
+                      "primary-fixed": "#cfe5ff",
+                      "surface-dim": "#d8dadb",
+                      "error": "#ba1a1a",
+                      "primary": "#005e97",
+                      "tertiary-container": "#008352",
+                      "primary-fixed-dim": "#9acbff",
+                      "secondary": "#a43c12",
+                      "surface-tint": "#00629e",
+                      "tertiary-fixed": "#78fbb6",
+                      "on-error": "#ffffff",
+                      "outline": "#707882"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "unit": "8px",
+                      "container-max": "1440px",
+                      "margin-desktop": "40px",
+                      "margin-mobile": "16px"
+              },
+              "fontFamily": {
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "title-lg": [
+                              "Inter"
+                      ],
+                      "label-caps": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "display-lg-mobile": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "title-lg": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafb; }
+      </style>
 </head>
-<body>
-    <nav class="navbar">
-        <h2>Globe Trotter 🌍</h2>
-        <button id="logout-btn" class="btn text">Logout</button>
-    </nav>
-
-    <main class="dashboard-container">
-        <header class="dashboard-header">
-            <h2>Your Upcoming Trips</h2>
-            <button id="plan-trip-btn" class="btn primary">Plan New Trip</button>
-        </header>
-
-        <section id="trips-grid" class="trips-grid">
-            <p class="loading">Loading your trips...</p>
-        </section>
-    </main>
-
-    <!-- Scripts -->
-    <script src="js/supabase.js"></script>
-    <script src="js/dashboard.js"></script>
-</body>
-</html>
+<body class="bg-background text-on-background h-full font-body-md">
+<!-- SideNavBar (Hidden on Mobile, Flex on MD) -->
+<nav class="hidden md:flex flex-col fixed left-0 top-0 h-screen w-72 p-6 bg-surface dark:bg-surface-dim shadow-md bg-surface-container-low dark:bg-surface-container-highest z-40">
+<div class="mb-8 flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden">
+<img alt="User avatar" class="w-full h-full object-cover" data-alt="A small, stylized profile avatar illustration of an adventurer looking at a map, rendered in clean vector style with primary blue and white tones to match the Globe Trotter brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-pHNaQ5UbmkVExJEES_-rkEmPUNPQKpGrfWUbkPGd6vdQqJU8RJM29zzmcsyP7qaAjOuAkNE_pOJoyJCV78W3UjBkJCSYNlioIqNIlz2L8jZtx9J8gkDyDMPfer9mTxmKGnH03h-zvk6b94jMqxT5PkiJH1r_-6P3SUkgQze4rD8HpOVKmPZmC9feieYHXLx0HThmAIy4nN8iXtUPkRsD8hoInQ-90olbPkH0Uz2oAmJS1mGEcXKvZg"/>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary">Globe Trotter</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Premium Explorer</p>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-3 rounded-lg font-title-lg text-title-lg mb-8 hover:bg-surface-tint transition-colors flex items-center justify-center gap-2 shadow-sm border-t border-white/20">
+<span class="material-symbols-outlined" data-icon="add" style="font-variation-settings: 'FILL' 0;">add</span>
+            + Plan New Trip
+        </button>
+<ul class="flex-1 space-y-2">
+<li>
+<a class="flex items-center gap-4 p-3 bg-primary-container dark:bg-primary-fixed-dim text-on-primary-container dark:text-on-primary-fixed font-bold rounded-xl scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-title-lg text-title-lg">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-4 p-3 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all rounded-xl scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="flight_takeoff" style="font-variation-settings: 'FILL' 0;">flight_takeoff</span>
+<span class="font-title-lg text-title-lg">Trips</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-4 p-3 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all rounded-xl scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="payments" style="font-variation-settings: 'FILL' 0;">payments</span>
+<span class="font-title-lg text-title-lg">Budget</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-4 p-3 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all rounded-xl scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="explore" style="font-variation-settings: 'FILL' 0;">explore</span>
+<span class="font-title-lg text-title-lg">Explore</span>
+</a>
+</li>
+<li><a href="#" id="logout-sidebar-btn" class="flex items-center gap-4 p-3 text-on-surface-variant dark:text-outline-variant hover:bg-error-container hover:text-on-error-container transition-all rounded-xl scale-95 active:scale-90"><span class="material-symbols-outlined" data-icon="logout">logout</span><span class="font-title-lg text-title-lg">Logout</span></a></li></ul></nav>
+<!-- TopNavBar (Mobile Only or Adjusted for Main Content Area) -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-20 bg-surface dark:bg-surface-dim bg-surface-container dark:bg-surface-container-high shadow-sm md:left-72 md:w-[calc(100%-18rem)] transition-colors duration-200 ease-in-out">
+<div class="md:hidden font-display-lg-mobile text-display-lg-mobile text-primary dark:text-inverse-primary font-bold">
+            Globe Trotter
+        </div>
+<div class="hidden md:flex flex-1 justify-center max-w-xl mx-auto">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-full focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all font-body-md text-body-md" placeholder="Search destinations, flights..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-highest rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden md:hidden">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="User profile avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGfaQ-owY4Hu4Eu9IgoFRxqIms-F7tlkzdbMGp_SCcHGfdyJMnYheEcGkQJ4jqEA5opjrTueI-XqUtEGCllb3_5q9DJJ2OyVJ9QeQP0uzoF5GWCsVDPySnZcqh-3ibEiYry3HDY6SMj7RwCgxhNpcX2XRjOt3emMKqbhKT2tSXPIKDy88xG8MGI8VtKMmpJC9N8ru4kLtQvrerYAsFDbahiRBbk_f2MbOKehaAX-Fn57emqrokez1QHg"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 pb-20 md:pl-80 pr-margin-mobile md:pr-margin-desktop min-h-screen">
+<div class="max-w-container-max mx-auto">
+<!-- Hero Section -->
+<div class="mb-12 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+<div>
+<h2 class="font-display-lg text-display-lg text-on-surface mb-2">Welcome back, Traveler!</h2>
+<p class="font-body-md text-body-md text-outline">Your next great adventure awaits.</p>
+</div>
+<button class="bg-secondary text-on-secondary px-6 py-3 rounded-lg font-title-lg text-title-lg shadow-md hover:bg-secondary-container hover:text-on-secondary-container transition-all flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+                    Plan New Trip
+                </button>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter mb-12">
+<!-- Content Area -->
+<div class="lg:col-span-2 space-y-12">
+<!-- Upcoming & Recent Trips -->
+<section>
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md text-on-surface">Upcoming &amp; Recent Trips</h3>
+<a class="text-primary font-body-sm text-body-sm hover:underline flex items-center gap-1" href="#">View All <span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Trip Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.04)] border border-surface-container hover:shadow-md transition-shadow group relative">
+<div class="h-48 bg-surface-container-highest relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A stunning, high-contrast photograph of a sunny European coastal city, perhaps the Amalfi Coast, featuring vibrant blue waters, colorful cliffside houses, and bright summer lighting. The image should evoke a premium, adventurous travel mood suitable for the Globe Trotter brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKqWQXXT8goin6_i7um_1gmGzB3eOxprtQ_GSYLPU-s642g_SR8xRh4jNUa1jFASK3OQdq71EIfksuXVkRaVOC5vdEbjlx_4TvcOF9MUvt89VW0-aUgVq1KrOQDGirUpgmOa5y-cxtadAsdIMaIz5iCDn-WGKCMC5xv7lIKeceCFjT5WJhoLYEdRa5T4AykZOeZBSuzZtViFuSGDN1oogTzMwZ-Ty1l-5wIBRefcAFzQQHglALaJ1qrw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute top-4 right-4 bg-white/90 p-1.5 rounded-full shadow-sm text-on-surface-variant cursor-pointer hover:text-secondary transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="favorite">favorite</span>
+</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-title-lg text-title-lg text-on-surface font-bold">Euro Summer 2026</h4>
+<span class="bg-primary-container text-on-primary-container px-2 py-1 rounded-full font-label-caps text-label-caps">UPCOMING</span>
+</div>
+<p class="font-body-sm text-body-sm text-outline flex items-center gap-1 mb-4">
+<span class="material-symbols-outlined text-[16px]" data-icon="calendar_month">calendar_month</span> Aug 10 - Aug 24
+                                    </p>
+<div class="flex justify-between items-center border-t border-surface-container-low pt-4 mt-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">3 Cities</span>
+<div class="flex gap-2">
+<button class="p-2 text-outline hover:text-primary transition-colors bg-surface-container-low rounded-lg"><span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span></button>
+<button class="p-2 text-outline hover:text-primary transition-colors bg-surface-container-low rounded-lg"><span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span></button>
+</div>
+</div>
+</div>
+</div>
+<!-- Trip Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.04)] border border-surface-container hover:shadow-md transition-shadow group relative">
+<div class="h-48 bg-surface-container-highest relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A serene, high-fidelity landscape photo of a Japanese temple surrounded by cherry blossoms or autumn leaves. Soft, diffused lighting creating a peaceful, premium travel aesthetic, aligned with the Globe Trotter visual identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBV4Kmh0wN9qHclL98zs0vPfuiRTwmLOs_MlCzC9vyGB4LNueIOpOesEt1-vFAAD-k1bsXqizmX_eIUOl9jF5WeEng-tPfg4CwF9b8BkAqU_c3azyqlDZKEmILzueWckGySGgGk7E4eNjNkv_Bk74H7QAwi7PiZ77TrJgbqiCnuYwvIDe0Evc2p0PlD0ZkbEwvOe6AM-CG027ZdQRW2pAF6C_Aoz3OzfPPQvE0x6U8mracupFGLeKfJyw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute top-4 right-4 bg-white/90 p-1.5 rounded-full shadow-sm text-on-surface-variant cursor-pointer hover:text-secondary transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="favorite">favorite</span>
+</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-title-lg text-title-lg text-on-surface font-bold">Japan Explorer</h4>
+<span class="bg-surface-variant text-on-surface-variant px-2 py-1 rounded-full font-label-caps text-label-caps">COMPLETED</span>
+</div>
+<p class="font-body-sm text-body-sm text-outline flex items-center gap-1 mb-4">
+<span class="material-symbols-outlined text-[16px]" data-icon="calendar_month">calendar_month</span> Mar 15 - Apr 02
+                                    </p>
+<div class="flex justify-between items-center border-t border-surface-container-low pt-4 mt-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">4 Cities</span>
+<div class="flex gap-2">
+<button class="p-2 text-outline hover:text-primary transition-colors bg-surface-container-low rounded-lg"><span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Sidebar / Budget Card -->
+<div class="space-y-6">
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_4px_20px_rgba(0,0,0,0.04)] border border-surface-container">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-full bg-secondary-container/20 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Recent Trip Budget</h3>
+</div>
+<div class="mb-8">
+<p class="font-label-caps text-label-caps text-outline mb-1">TOTAL SPENT</p>
+<p class="font-display-lg text-display-lg text-on-surface font-bold tracking-tight">$2,450<span class="font-body-md text-body-md text-outline font-normal">.00</span></p>
+</div>
+<div class="space-y-5">
+<!-- Transport -->
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="font-body-sm text-body-sm text-on-surface font-medium flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span> Transport
+                                    </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">$1,200</span>
+</div>
+<div class="h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 48%"></div>
+</div>
+</div>
+<!-- Stay -->
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="font-body-sm text-body-sm text-on-surface font-medium flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> Stay
+                                    </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">$850</span>
+</div>
+<div class="h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 35%"></div>
+</div>
+</div>
+<!-- Activities -->
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="font-body-sm text-body-sm text-on-surface font-medium flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span> Activities
+                                    </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">$400</span>
+</div>
+<div class="h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-tertiary rounded-full" style="width: 17%"></div>
+</div>
+</div>
+</div>
+<button class="w-full mt-8 py-2 border border-outline-variant rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-low transition-colors">
+                            View Full Breakdown
+                        </button>
+</div>
+</div>
+</div>
+<!-- Recommended Destinations -->
+<section class="mt-8">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md text-on-surface">Recommended Destinations</h3>
+<div class="flex gap-2">
+<button class="w-8 h-8 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container-low transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="chevron_left">chevron_left</span></button>
+<button class="w-8 h-8 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container-low transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="chevron_right">chevron_right</span></button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Dest 1 -->
+<div class="group relative rounded-xl overflow-hidden aspect-[4/5] cursor-pointer">
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A striking, vertical photograph of a bustling metropolis at dusk, featuring towering skyscrapers with glowing windows against a deep blue sky. High contrast, premium travel photography style, suited for a 'modern corporate adventurous' theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMo_eDf6zia-lyMXYAVCP-aRHGNDemATyFsdLwI_QdchF9TTPHrrf1-_lydXvSWUJH7HItGuSTZE2aPx5iaTfYyhrTy5HuBNSJYKcRn7nTdv6TuE8Djq20_GJCbtFX_SMnWoOJ7BThT22lQ58G0kmPllpBevVd-tA7Qf8HTuP40h-qQsEeVRxqUJ9ATiWPYw-nJPqL7K6wIEBdw4DzkGEMKQ30rFS_d6VT8PoZ5mqijVYmcL-OleGqbg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-5 w-full">
+<h4 class="font-title-lg text-title-lg text-white font-bold mb-1">New York</h4>
+<div class="flex items-center gap-2">
+<span class="bg-white/20 backdrop-blur-sm text-white px-2 py-0.5 rounded font-label-caps text-[10px]">$$$ COST</span>
+<span class="bg-secondary/80 text-white px-2 py-0.5 rounded font-label-caps text-[10px] flex items-center gap-1"><span class="material-symbols-outlined text-[12px]" data-icon="trending_up">trending_up</span> POPULAR</span>
+</div>
+</div>
+</div>
+<!-- Dest 2 -->
+<div class="group relative rounded-xl overflow-hidden aspect-[4/5] cursor-pointer">
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A beautiful, vibrant photo of a tropical beach in Bali, Indonesia. Crystal clear blue water, white sand, and lush green palm trees. The image should be bright and inviting, fitting the premium explorer aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBehNzthHZwjHUg3UyZxf61UW2kuLysyFSUxf1QfHrq-HXXr9xI2NGHU9MFx3tqzHZWMQHZqqBHKjNt352jho5AbU8c5phRXafbQQ34-0mfh5KWtnFSbgvmIYMqPaCf_tAA580Zz0Xjw_swr_GfNgKmDgRHRyl1_MpyQ1m67iaZs4_Zo5a7CW1JQ-OYjkxW6SjeKwqwlO676R8UDNUASgP2cEHnmkRRflXHsWRnu4NCS4EjWfnhqustxA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-5 w-full">
+<h4 class="font-title-lg text-title-lg text-white font-bold mb-1">Bali</h4>
+<div class="flex items-center gap-2">
+<span class="bg-white/20 backdrop-blur-sm text-white px-2 py-0.5 rounded font-label-caps text-[10px]">$ COST</span>
+</div>
+</div>
+</div>
+<!-- Dest 3 -->
+<div class="group relative rounded-xl overflow-hidden aspect-[4/5] cursor-pointer">
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A moody, high-fidelity shot of the Swiss Alps, showing snow-capped peaks and a small, cozy village nestled in the valley. Crisp, cool lighting creating an expansive and sophisticated atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPTOw1SJBispVRo-6UYr0aE55qoEgsCJju04QGVwMzMeoB-UcsOWicPsnEC8R-5pIpPV4m4764EGktv-_nT2Nx2cdUlrmPiDfalRNJ6QSEm6fzS-VgEevmJP40pjNILSO0mq9Ix9-jIDpg0YGxDEtQ_rIDv_W_mgtnlQvOMvsr45R-6r4KDdQR9F43VZ1BSOlk22H6Gb0EAooz4mcNkr-25kKONAw7qhQQXK1TFJakXvQ6hNx6hP3vOg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-5 w-full">
+<h4 class="font-title-lg text-title-lg text-white font-bold mb-1">Swiss Alps</h4>
+<div class="flex items-center gap-2">
+<span class="bg-white/20 backdrop-blur-sm text-white px-2 py-0.5 rounded font-label-caps text-[10px]">$$$ COST</span>
+<span class="bg-primary/80 text-white px-2 py-0.5 rounded font-label-caps text-[10px]">WINTER</span>
+</div>
+</div>
+</div>
+<!-- Dest 4 -->
+<div class="group relative rounded-xl overflow-hidden aspect-[4/5] cursor-pointer hidden lg:block">
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A detailed, colorful photo of a Moroccan market (souk) filled with spices, textiles, and lanterns. Warm, earthy tones and soft natural light highlighting the textures, aligning with a rich, adventurous visual language." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAByReqHm1xUAc4vc4NnqsU92aeyeOXbBUwmyvJk4eFb1iNUnCeD3JsN7DbVqPxTCAysbduQhbxEuggO7nOKt9Fzw3CRvQFYiLIan0ETd8w1P45zx7JLSV9sSt5KqLp6hkwVayHF15W-2UJQ-1wzgAfEdUN6YR4IIG_T_xUe9suarbysH72IIQRgxrTpqbjwViLvrVOycWVNwaxVn4dKZf7zIrXiNF8FICODTMKCYciEJdFDGYwQdFbbQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-5 w-full">
+<h4 class="font-title-lg text-title-lg text-white font-bold mb-1">Marrakech</h4>
+<div class="flex items-center gap-2">
+<span class="bg-white/20 backdrop-blur-sm text-white px-2 py-0.5 rounded font-label-caps text-[10px]">$$ COST</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Supabase JS Client via CDN --><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/supabase.js"></script><script>document.addEventListener("DOMContentLoaded", () => { const handleLogout = async (e) => { e.preventDefault(); if (window.supabase) { await supabase.auth.signOut(); window.location.href = "index.html"; } }; const sidebarBtn = document.getElementById("logout-sidebar-btn"); if (sidebarBtn) sidebarBtn.addEventListener("click", handleLogout); });</script></body></html>
