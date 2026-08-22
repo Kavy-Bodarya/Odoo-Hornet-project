@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Globe Trotter</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Supabase JS Client via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <h2>Globe Trotter 🌍</h2>
+        <button id="logout-btn" class="btn text">Logout</button>
+    </nav>
+
+    <main class="dashboard-container">
+        <header class="dashboard-header">
+            <h2>Your Upcoming Trips</h2>
+            <button id="plan-trip-btn" class="btn primary">Plan New Trip</button>
+        </header>
+
+        <section id="trips-grid" class="trips-grid">
+            <p class="loading">Loading your trips...</p>
+        </section>
+    </main>
+
+    <!-- Scripts -->
+    <script src="js/supabase.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
